@@ -1,4 +1,3 @@
-
 /**
  * Copyright (C) 2011 Xavier Jodoin (xavier@jodoin.me)
  *
@@ -21,25 +20,29 @@ package org.torpedoquery.jpa.internal.conditions;
 
 import org.torpedoquery.jpa.internal.Parameter;
 import org.torpedoquery.jpa.internal.Selector;
+
 public class EqualCondition<T> extends SingleParameterCondition<T> {
 
-	/** Constant <code>EQUAL="="</code> */
-	public static final String EQUAL = "=";
+    /**
+     * Constant <code>EQUAL="="</code>
+     */
+    public static final String EQUAL = "=";
 
-	/**
-	 * <p>Constructor for EqualCondition.</p>
-	 *
-	 * @param selector a {@link org.torpedoquery.jpa.internal.Selector} object.
-	 * @param parameter a {@link org.torpedoquery.jpa.internal.Parameter} object.
-	 */
-	public EqualCondition(Selector selector, Parameter<T> parameter) {
-		super(selector, parameter);
-	}
+    /**
+     * <p>Constructor for EqualCondition.</p>
+     *
+     * @param selector a {@link org.torpedoquery.jpa.internal.Selector} object.
+     * @param parameter a {@link org.torpedoquery.jpa.internal.Parameter} object.
+     */
+    public EqualCondition(Selector selector, Parameter<T> parameter) {
+        super(selector, parameter);
+    }
 
-	/** {@inheritDoc} */
-	@Override
-	protected String getComparator() {
-		return EQUAL;
-	}
-
+    /**
+     * {@inheritDoc}
+     */
+    @Override
+    protected String getComparator() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

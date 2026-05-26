@@ -1,4 +1,3 @@
-
 /**
  * Copyright (C) 2011 Xavier Jodoin (xavier@jodoin.me)
  *
@@ -18,12 +17,14 @@
  * @version $Id: $Id
  */
 package org.torpedoquery.jpa.internal.handlers;
+
 public class AscFunctionHandler<T> extends OrderByFunctionHandler<T> {
 
-	/** {@inheritDoc} */
-	@Override
-	protected String getFunctionName() {
-		return "asc";
-	}
-
+    /**
+     * {@inheritDoc}
+     */
+    @Override
+    protected String getFunctionName() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

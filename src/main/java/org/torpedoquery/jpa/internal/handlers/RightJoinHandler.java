@@ -1,4 +1,3 @@
-
 /**
  * Copyright (C) 2011 Xavier Jodoin (xavier@jodoin.me)
  *
@@ -24,29 +23,33 @@ import org.torpedoquery.jpa.internal.Join;
 import org.torpedoquery.jpa.internal.joins.RightJoin;
 import org.torpedoquery.jpa.internal.utils.ProxyFactoryFactory;
 import org.torpedoquery.jpa.internal.utils.TorpedoMethodHandler;
+
 public class RightJoinHandler<T> extends JoinHandler<T> {
-	/**
-	 * <p>Constructor for RightJoinHandler.</p>
-	 *
-	 * @param methodHandler a {@link org.torpedoquery.jpa.internal.utils.TorpedoMethodHandler} object.
-	 */
-	public RightJoinHandler(TorpedoMethodHandler methodHandler) {
-		super(methodHandler);
-	}
 
-	/**
-	 * <p>Constructor for RightJoinHandler.</p>
-	 *
-	 * @param fjpaMethodHandler a {@link org.torpedoquery.jpa.internal.utils.TorpedoMethodHandler} object.
-	 * @param realType a {@link java.lang.Class} object.
-	 */
-	public RightJoinHandler(TorpedoMethodHandler fjpaMethodHandler, Class<T> realType) {
-		super(fjpaMethodHandler, realType);
-	}
+    /**
+     * <p>Constructor for RightJoinHandler.</p>
+     *
+     * @param methodHandler a {@link org.torpedoquery.jpa.internal.utils.TorpedoMethodHandler} object.
+     */
+    public RightJoinHandler(TorpedoMethodHandler methodHandler) {
+        super(methodHandler);
+    }
 
-	/** {@inheritDoc} */
-	@Override
-	protected Join createJoin(QueryBuilder queryBuilder, String fieldName) {
-		return new RightJoin(queryBuilder, fieldName);
-	}
+    /**
+     * <p>Constructor for RightJoinHandler.</p>
+     *
+     * @param fjpaMethodHandler a {@link org.torpedoquery.jpa.internal.utils.TorpedoMethodHandler} object.
+     * @param realType a {@link java.lang.Class} object.
+     */
+    public RightJoinHandler(TorpedoMethodHandler fjpaMethodHandler, Class<T> realType) {
+        super(fjpaMethodHandler, realType);
+    }
+
+    /**
+     * {@inheritDoc}
+     */
+    @Override
+    protected Join createJoin(QueryBuilder queryBuilder, String fieldName) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

@@ -1,4 +1,3 @@
-
 /**
  * Copyright (C) 2011 Xavier Jodoin (xavier@jodoin.me)
  *
@@ -21,7 +20,6 @@ package org.torpedoquery.jpa;
 
 import static org.torpedoquery.jpa.internal.TorpedoMagic.getTorpedoMethodHandler;
 import static org.torpedoquery.jpa.internal.TorpedoMagic.setQuery;
-
 import org.torpedoquery.core.QueryBuilder;
 import org.torpedoquery.jpa.internal.Selector;
 import org.torpedoquery.jpa.internal.TorpedoProxy;
@@ -43,449 +41,403 @@ import org.torpedoquery.jpa.internal.handlers.SubstringFunctionHandler;
 import org.torpedoquery.jpa.internal.handlers.SumFunctionHandler;
 import org.torpedoquery.jpa.internal.handlers.ValueHandler;
 import org.torpedoquery.jpa.internal.utils.TorpedoMethodHandler;
+
 public class TorpedoFunction {
 
-	// JPA Functions
-	/**
-	 * <p>count.</p>
-	 *
-	 * @param object a {@link java.lang.Object} object.
-	 * @return a {@link org.torpedoquery.jpa.Function} object.
-	 */
-	public static Function<Long> count(Object object) {
-		return function("count", Long.class, object);
-	}
+    // JPA Functions
+    /**
+     * <p>count.</p>
+     *
+     * @param object a {@link java.lang.Object} object.
+     * @return a {@link org.torpedoquery.jpa.Function} object.
+     */
+    public static Function<Long> count(Object object) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	/**
-	 * <p>sum.</p>
-	 *
-	 * @param number a T object.
-	 * @param <V> a V object.
-	 * @return a {@link org.torpedoquery.jpa.ComparableFunction} object.
-	 * @param <T> a T object.
-	 */
-	public static <V, T extends Comparable<V>> ComparableFunction<V> sum(
-			T number) {
-		return getTorpedoMethodHandler().handle(
-				new SumFunctionHandler<V>(number));
-	}
+    /**
+     * <p>sum.</p>
+     *
+     * @param number a T object.
+     * @param <V> a V object.
+     * @return a {@link org.torpedoquery.jpa.ComparableFunction} object.
+     * @param <T> a T object.
+     */
+    public static <V, T extends Comparable<V>> ComparableFunction<V> sum(T number) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	/**
-	 * <p>sum.</p>
-	 *
-	 * @param number a {@link org.torpedoquery.jpa.Function} object.
-	 * @param <V> a V object.
-	 * @return a {@link org.torpedoquery.jpa.ComparableFunction} object.
-	 * @param <T> a T object.
-	 */
-	public static <V, T extends Comparable<V>> ComparableFunction<V> sum(
-			Function<T> number) {
-		return getTorpedoMethodHandler().handle(
-				new SumFunctionHandler<V>(number));
-	}
+    /**
+     * <p>sum.</p>
+     *
+     * @param number a {@link org.torpedoquery.jpa.Function} object.
+     * @param <V> a V object.
+     * @return a {@link org.torpedoquery.jpa.ComparableFunction} object.
+     * @param <T> a T object.
+     */
+    public static <V, T extends Comparable<V>> ComparableFunction<V> sum(Function<T> number) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	/**
-	 * <p>min.</p>
-	 *
-	 * @param number a T object.
-	 * @param <V> a V object.
-	 * @return a {@link org.torpedoquery.jpa.ComparableFunction} object.
-	 * @param <T> a T object.
-	 */
-	public static <V, T extends Comparable<V>> ComparableFunction<V> min(
-			T number) {
-		return getTorpedoMethodHandler().handle(
-				new MinFunctionHandler<V>(number));
-	}
+    /**
+     * <p>min.</p>
+     *
+     * @param number a T object.
+     * @param <V> a V object.
+     * @return a {@link org.torpedoquery.jpa.ComparableFunction} object.
+     * @param <T> a T object.
+     */
+    public static <V, T extends Comparable<V>> ComparableFunction<V> min(T number) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	/**
-	 * <p>min.</p>
-	 *
-	 * @param number a {@link org.torpedoquery.jpa.Function} object.
-	 * @param <V> a V object.
-	 * @return a {@link org.torpedoquery.jpa.ComparableFunction} object.
-	 * @param <T> a T object.
-	 */
-	public static <V, T extends Comparable<V>> ComparableFunction<V> min(
-			Function<T> number) {
-		return getTorpedoMethodHandler().handle(
-				new MinFunctionHandler<V>(number));
-	}
+    /**
+     * <p>min.</p>
+     *
+     * @param number a {@link org.torpedoquery.jpa.Function} object.
+     * @param <V> a V object.
+     * @return a {@link org.torpedoquery.jpa.ComparableFunction} object.
+     * @param <T> a T object.
+     */
+    public static <V, T extends Comparable<V>> ComparableFunction<V> min(Function<T> number) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	/**
-	 * <p>max.</p>
-	 *
-	 * @param number a T object.
-	 * @param <V> a V object.
-	 * @return a {@link org.torpedoquery.jpa.ComparableFunction} object.
-	 * @param <T> a T object.
-	 */
-	public static <V, T extends Comparable<V>> ComparableFunction<V> max(
-			T number) {
-		return getTorpedoMethodHandler().handle(
-				new MaxFunctionHandler<V>(number));
-	}
+    /**
+     * <p>max.</p>
+     *
+     * @param number a T object.
+     * @param <V> a V object.
+     * @return a {@link org.torpedoquery.jpa.ComparableFunction} object.
+     * @param <T> a T object.
+     */
+    public static <V, T extends Comparable<V>> ComparableFunction<V> max(T number) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	/**
-	 * <p>max.</p>
-	 *
-	 * @param number a {@link org.torpedoquery.jpa.Function} object.
-	 * @param <V> a V object.
-	 * @return a {@link org.torpedoquery.jpa.ComparableFunction} object.
-	 * @param <T> a T object.
-	 */
-	public static <V, T extends Comparable<V>> ComparableFunction<V> max(
-			Function<T> number) {
-		return getTorpedoMethodHandler().handle(
-				new MaxFunctionHandler<V>(number));
-	}
+    /**
+     * <p>max.</p>
+     *
+     * @param number a {@link org.torpedoquery.jpa.Function} object.
+     * @param <V> a V object.
+     * @return a {@link org.torpedoquery.jpa.ComparableFunction} object.
+     * @param <T> a T object.
+     */
+    public static <V, T extends Comparable<V>> ComparableFunction<V> max(Function<T> number) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	/**
-	 * <p>avg.</p>
-	 *
-	 * @param number a T object.
-	 * @param <V> a V object.
-	 * @return a {@link org.torpedoquery.jpa.ComparableFunction} object.
-	 * @param <T> a T object.
-	 */
-	public static <V, T extends Comparable<V>> ComparableFunction<V> avg(
-			T number) {
-		return getTorpedoMethodHandler().handle(
-				new AvgFunctionHandler<V>(number));
-	}
+    /**
+     * <p>avg.</p>
+     *
+     * @param number a T object.
+     * @param <V> a V object.
+     * @return a {@link org.torpedoquery.jpa.ComparableFunction} object.
+     * @param <T> a T object.
+     */
+    public static <V, T extends Comparable<V>> ComparableFunction<V> avg(T number) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	/**
-	 * <p>avg.</p>
-	 *
-	 * @param number a {@link org.torpedoquery.jpa.Function} object.
-	 * @param <V> a V object.
-	 * @return a {@link org.torpedoquery.jpa.ComparableFunction} object.
-	 * @param <T> a T object.
-	 */
-	public static <V, T extends Comparable<V>> ComparableFunction<V> avg(
-			Function<T> number) {
-		return getTorpedoMethodHandler().handle(
-				new AvgFunctionHandler<V>(number));
-	}
+    /**
+     * <p>avg.</p>
+     *
+     * @param number a {@link org.torpedoquery.jpa.Function} object.
+     * @param <V> a V object.
+     * @return a {@link org.torpedoquery.jpa.ComparableFunction} object.
+     * @param <T> a T object.
+     */
+    public static <V, T extends Comparable<V>> ComparableFunction<V> avg(Function<T> number) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	/**
-	 * <p>coalesce.</p>
-	 *
-	 * @param values a E object.
-	 * @param <T> a T object.
-	 * @return a E object.
-	 * @param <E> a E object.
-	 */
-	public static <T, E extends Function<T>> E coalesce(E... values) {
-		CoalesceFunction<E> coalesceFunction = getCoalesceFunction(values);
-		return (E) coalesceFunction;
-	}
+    /**
+     * <p>coalesce.</p>
+     *
+     * @param values a E object.
+     * @param <T> a T object.
+     * @return a E object.
+     * @param <E> a E object.
+     */
+    public static <T, E extends Function<T>> E coalesce(E... values) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	/**
-	 * <p>coalesce.</p>
-	 *
-	 * @param values a T object.
-	 * @param <T> a T object.
-	 * @return a {@link org.torpedoquery.jpa.Function} object.
-	 */
-	public static <T> Function<T> coalesce(T... values) {
-		return getCoalesceFunction(values);
-	}
+    /**
+     * <p>coalesce.</p>
+     *
+     * @param values a T object.
+     * @param <T> a T object.
+     * @return a {@link org.torpedoquery.jpa.Function} object.
+     */
+    public static <T> Function<T> coalesce(T... values) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	private static <T> CoalesceFunction<T> getCoalesceFunction(T... values) {
-		final CoalesceFunction coalesceFunction = new CoalesceFunction();
-		getTorpedoMethodHandler().handle(
-				new ArrayCallHandler(new ValueHandler<Void>() {
-					@Override
-					public Void handle(TorpedoProxy proxy,
-							QueryBuilder queryBuilder, Selector selector) {
-						coalesceFunction.setQuery(proxy);
-						coalesceFunction.addSelector(selector);
-						return null;
-					}
-				}, values));
-		return coalesceFunction;
-	}
-	
-	private static <T> DynamicInstantiationFunction<T> getDynamicInstantiationFunction(T val) {
-		final DynamicInstantiationFunction<T> dynFunction = new DynamicInstantiationFunction<>(val);
-		TorpedoMethodHandler torpedoMethodHandler = getTorpedoMethodHandler();
-		Object[] params = torpedoMethodHandler.params();
-		torpedoMethodHandler.handle(
-				new ArrayCallHandler(new ValueHandler<Void>() {
-					@Override
-					public Void handle(TorpedoProxy proxy,
-							QueryBuilder queryBuilder, Selector selector) {
-						dynFunction.setQuery(proxy);
-						dynFunction.addSelector(selector);
-						return null;
-					}
-				}, params));
-		return dynFunction;
-	}
-	/**
-	 *
-	 * Hibernate calls this "dynamic instantiation". JPQL supports some of this feature and calls it a "constructor expression".
-	 *
-	 * dyn(new ProjectionEntity(
-	 *				param(entity.getCode()), param(entity.getIntegerField())
-	 *
-	 * Important: you need to wrap each constructor parameter with a param() call
-	 *
-	 * @param object a T object.
-	 * @param <T> a T object.
-	 * @return a {@link org.torpedoquery.jpa.Function} object.
-	 */
-	public static <T> Function<T> dyn(T object) {
-		return getDynamicInstantiationFunction(object);
-	}
+    private static <T> CoalesceFunction<T> getCoalesceFunction(T... values) {
+        final CoalesceFunction coalesceFunction = new CoalesceFunction();
+        getTorpedoMethodHandler().handle(new ArrayCallHandler(new ValueHandler<Void>() {
 
-	/**
-	 * <p>distinct.</p>
-	 *
-	 * @param object a T object.
-	 * @param <T> a T object.
-	 * @return a {@link org.torpedoquery.jpa.Function} object.
-	 */
-	public static <T> Function<T> distinct(T object) {
-		if (object instanceof TorpedoProxy) {
-			setQuery((TorpedoProxy) object);
-		}
-		return getTorpedoMethodHandler().handle(
-				new DistinctFunctionHandler<T>(object));
-	}
+            @Override
+            public Void handle(TorpedoProxy proxy, QueryBuilder queryBuilder, Selector selector) {
+                throw new UnsupportedOperationException("STUB: not implemented");
+            }
+        }, values));
+        return coalesceFunction;
+    }
 
-	/**
-	 * <p>constant.</p>
-	 *
-	 * @param constant a T object.
-	 * @param <T> a T object.
-	 * @return a {@link org.torpedoquery.jpa.Function} object.
-	 */
-	public static <T> Function<T> constant(T constant) {
-		return getTorpedoMethodHandler().handle(
-				new ConstantFunctionHandler<T>(constant));
-	}
+    private static <T> DynamicInstantiationFunction<T> getDynamicInstantiationFunction(T val) {
+        final DynamicInstantiationFunction<T> dynFunction = new DynamicInstantiationFunction<>(val);
+        TorpedoMethodHandler torpedoMethodHandler = getTorpedoMethodHandler();
+        Object[] params = torpedoMethodHandler.params();
+        torpedoMethodHandler.handle(new ArrayCallHandler(new ValueHandler<Void>() {
 
-	/**
-	 * <p>constant.</p>
-	 *
-	 * @param constant a T object.
-	 * @param <V> a V object.
-	 * @return a {@link org.torpedoquery.jpa.ComparableFunction} object.
-	 * @param <T> a T object.
-	 */
-	public static <V, T extends Comparable<V>> ComparableFunction<T> constant(
-			T constant) {
-		return getTorpedoMethodHandler().handle(
-				new ComparableConstantFunctionHandler<T>(constant));
-	}
+            @Override
+            public Void handle(TorpedoProxy proxy, QueryBuilder queryBuilder, Selector selector) {
+                throw new UnsupportedOperationException("STUB: not implemented");
+            }
+        }, params));
+        return dynFunction;
+    }
 
-	/**
-	 * <p>index.</p>
-	 *
-	 * @param object a T object.
-	 * @param <T> a T object.
-	 * @return a {@link org.torpedoquery.jpa.ComparableFunction} object.
-	 */
-	public static <T> ComparableFunction<Integer> index(T object) {
-		if (object instanceof TorpedoProxy) {
-			setQuery((TorpedoProxy) object);
-		}
-		return getTorpedoMethodHandler().handle(
-				new IndexFunctionHandler(object));
-	}
+    /**
+     *  Hibernate calls this "dynamic instantiation". JPQL supports some of this feature and calls it a "constructor expression".
+     *
+     *  dyn(new ProjectionEntity(
+     * 				param(entity.getCode()), param(entity.getIntegerField())
+     *
+     *  Important: you need to wrap each constructor parameter with a param() call
+     *
+     *  @param object a T object.
+     *  @param <T> a T object.
+     *  @return a {@link org.torpedoquery.jpa.Function} object.
+     */
+    public static <T> Function<T> dyn(T object) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	/**
-	 * Use this method to call functions witch are not supported natively by
-	 * Torpedo
-	 *
-	 * @return your custom function
-	 * @param name a {@link java.lang.String} object.
-	 * @param returnType a {@link java.lang.Class} object.
-	 * @param value a {@link java.lang.Object} object.
-	 * @param <T> a T object.
-	 */
-	public static <T> Function<T> function(String name, Class<T> returnType,
-			Object value) {
-		return getTorpedoMethodHandler().handle(
-				new CustomFunctionHandler<T>(name, value));
-	}
+    /**
+     * <p>distinct.</p>
+     *
+     * @param object a T object.
+     * @param <T> a T object.
+     * @return a {@link org.torpedoquery.jpa.Function} object.
+     */
+    public static <T> Function<T> distinct(T object) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	/**
-	 * <p>comparableFunction.</p>
-	 *
-	 * @param name a {@link java.lang.String} object.
-	 * @param returnType a {@link java.lang.Class} object.
-	 * @param value a {@link java.lang.Object} object.
-	 * @param <V> a V object.
-	 * @return a {@link org.torpedoquery.jpa.ComparableFunction} object.
-	 * @param <T> a T object.
-	 */
-	public static <V, T extends Comparable<V>> ComparableFunction<V> comparableFunction(
-			String name, Class<V> returnType, Object value) {
-		return getTorpedoMethodHandler().handle(
-				new CustomFunctionHandler<V>(name, value));
-	}
+    /**
+     * <p>constant.</p>
+     *
+     * @param constant a T object.
+     * @param <T> a T object.
+     * @return a {@link org.torpedoquery.jpa.Function} object.
+     */
+    public static <T> Function<T> constant(T constant) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	// orderBy function
-	/**
-	 * <p>asc.</p>
-	 *
-	 * @param object a T object.
-	 * @param <T> a T object.
-	 * @return a {@link org.torpedoquery.jpa.Function} object.
-	 */
-	public static <T> Function<T> asc(T object) {
-		return getTorpedoMethodHandler().handle(new AscFunctionHandler<T>());
-	}
+    /**
+     * <p>constant.</p>
+     *
+     * @param constant a T object.
+     * @param <V> a V object.
+     * @return a {@link org.torpedoquery.jpa.ComparableFunction} object.
+     * @param <T> a T object.
+     */
+    public static <V, T extends Comparable<V>> ComparableFunction<T> constant(T constant) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	/**
-	 * <p>desc.</p>
-	 *
-	 * @param object a T object.
-	 * @param <T> a T object.
-	 * @return a {@link org.torpedoquery.jpa.Function} object.
-	 */
-	public static <T> Function<T> desc(T object) {
-		return getTorpedoMethodHandler().handle(new DescFunctionHandler<T>());
-	}
+    /**
+     * <p>index.</p>
+     *
+     * @param object a T object.
+     * @param <T> a T object.
+     * @return a {@link org.torpedoquery.jpa.ComparableFunction} object.
+     */
+    public static <T> ComparableFunction<Integer> index(T object) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	// math operation
-	/**
-	 * <p>operation.</p>
-	 *
-	 * @param left a T object.
-	 * @param <T> a T object.
-	 * @return a {@link org.torpedoquery.jpa.OnGoingMathOperation} object.
-	 */
-	public static <T> OnGoingMathOperation<T> operation(T left) {
-		return getTorpedoMethodHandler().handle(
-				new MathOperationHandler<T>(null));
-	}
+    /**
+     * Use this method to call functions witch are not supported natively by
+     * Torpedo
+     *
+     * @return your custom function
+     * @param name a {@link java.lang.String} object.
+     * @param returnType a {@link java.lang.Class} object.
+     * @param value a {@link java.lang.Object} object.
+     * @param <T> a T object.
+     */
+    public static <T> Function<T> function(String name, Class<T> returnType, Object value) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	/**
-	 * <p>operation.</p>
-	 *
-	 * @param left a {@link org.torpedoquery.jpa.Function} object.
-	 * @param <T> a T object.
-	 * @return a {@link org.torpedoquery.jpa.OnGoingMathOperation} object.
-	 */
-	public static <T> OnGoingMathOperation<T> operation(Function<T> left) {
-		return getTorpedoMethodHandler().handle(
-				new MathOperationHandler<T>(left));
-	}
+    /**
+     * <p>comparableFunction.</p>
+     *
+     * @param name a {@link java.lang.String} object.
+     * @param returnType a {@link java.lang.Class} object.
+     * @param value a {@link java.lang.Object} object.
+     * @param <V> a V object.
+     * @return a {@link org.torpedoquery.jpa.ComparableFunction} object.
+     * @param <T> a T object.
+     */
+    public static <V, T extends Comparable<V>> ComparableFunction<V> comparableFunction(String name, Class<V> returnType, Object value) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	// string functions
-	// substring(), trim(), lower(), upper(), length()
+    // orderBy function
+    /**
+     * <p>asc.</p>
+     *
+     * @param object a T object.
+     * @param <T> a T object.
+     * @return a {@link org.torpedoquery.jpa.Function} object.
+     */
+    public static <T> Function<T> asc(T object) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	/**
-	 * <p>trim.</p>
-	 *
-	 * @param field a {@link java.lang.String} object.
-	 * @return a {@link org.torpedoquery.jpa.Function} object.
-	 */
-	public static Function<String> trim(String field) {
-		return function("trim", String.class, field);
-	}
+    /**
+     * <p>desc.</p>
+     *
+     * @param object a T object.
+     * @param <T> a T object.
+     * @return a {@link org.torpedoquery.jpa.Function} object.
+     */
+    public static <T> Function<T> desc(T object) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	/**
-	 * <p>trim.</p>
-	 *
-	 * @param function a {@link org.torpedoquery.jpa.Function} object.
-	 * @return a {@link org.torpedoquery.jpa.Function} object.
-	 */
-	public static Function<String> trim(Function<String> function) {
-		return function("trim", String.class, function);
-	}
+    // math operation
+    /**
+     * <p>operation.</p>
+     *
+     * @param left a T object.
+     * @param <T> a T object.
+     * @return a {@link org.torpedoquery.jpa.OnGoingMathOperation} object.
+     */
+    public static <T> OnGoingMathOperation<T> operation(T left) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	/**
-	 * <p>lower.</p>
-	 *
-	 * @param field a {@link java.lang.String} object.
-	 * @return a {@link org.torpedoquery.jpa.Function} object.
-	 */
-	public static Function<String> lower(String field) {
-		return function("lower", String.class, field);
-	}
+    /**
+     * <p>operation.</p>
+     *
+     * @param left a {@link org.torpedoquery.jpa.Function} object.
+     * @param <T> a T object.
+     * @return a {@link org.torpedoquery.jpa.OnGoingMathOperation} object.
+     */
+    public static <T> OnGoingMathOperation<T> operation(Function<T> left) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	/**
-	 * <p>lower.</p>
-	 *
-	 * @param function a {@link org.torpedoquery.jpa.Function} object.
-	 * @return a {@link org.torpedoquery.jpa.Function} object.
-	 */
-	public static Function<String> lower(Function<String> function) {
-		return function("lower", String.class, function);
-	}
+    // string functions
+    // substring(), trim(), lower(), upper(), length()
+    /**
+     * <p>trim.</p>
+     *
+     * @param field a {@link java.lang.String} object.
+     * @return a {@link org.torpedoquery.jpa.Function} object.
+     */
+    public static Function<String> trim(String field) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	/**
-	 * <p>upper.</p>
-	 *
-	 * @param field a {@link java.lang.String} object.
-	 * @return a {@link org.torpedoquery.jpa.Function} object.
-	 */
-	public static Function<String> upper(String field) {
-		return function("upper", String.class, field);
-	}
+    /**
+     * <p>trim.</p>
+     *
+     * @param function a {@link org.torpedoquery.jpa.Function} object.
+     * @return a {@link org.torpedoquery.jpa.Function} object.
+     */
+    public static Function<String> trim(Function<String> function) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	/**
-	 * <p>upper.</p>
-	 *
-	 * @param function a {@link org.torpedoquery.jpa.Function} object.
-	 * @return a {@link org.torpedoquery.jpa.Function} object.
-	 */
-	public static Function<String> upper(Function<String> function) {
-		return function("upper", String.class, function);
-	}
+    /**
+     * <p>lower.</p>
+     *
+     * @param field a {@link java.lang.String} object.
+     * @return a {@link org.torpedoquery.jpa.Function} object.
+     */
+    public static Function<String> lower(String field) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	/**
-	 * <p>length.</p>
-	 *
-	 * @param field a {@link java.lang.String} object.
-	 * @return a {@link org.torpedoquery.jpa.ComparableFunction} object.
-	 */
-	public static ComparableFunction<Integer> length(String field) {
-		return comparableFunction("length", Integer.class, field);
-	}
+    /**
+     * <p>lower.</p>
+     *
+     * @param function a {@link org.torpedoquery.jpa.Function} object.
+     * @return a {@link org.torpedoquery.jpa.Function} object.
+     */
+    public static Function<String> lower(Function<String> function) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	/**
-	 * <p>length.</p>
-	 *
-	 * @param function a {@link org.torpedoquery.jpa.Function} object.
-	 * @return a {@link org.torpedoquery.jpa.ComparableFunction} object.
-	 */
-	public static ComparableFunction<Integer> length(Function<String> function) {
-		return comparableFunction("length", Integer.class, function);
-	}
+    /**
+     * <p>upper.</p>
+     *
+     * @param field a {@link java.lang.String} object.
+     * @return a {@link org.torpedoquery.jpa.Function} object.
+     */
+    public static Function<String> upper(String field) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	/**
-	 * <p>substring.</p>
-	 *
-	 * @param param a {@link java.lang.String} object.
-	 * @param beginIndex a int.
-	 * @param endIndex a int.
-	 * @return a {@link org.torpedoquery.jpa.Function} object.
-	 */
-	public static Function<String> substring(String param, int beginIndex,
-			int endIndex) {
-		return getTorpedoMethodHandler().handle(
-				new SubstringFunctionHandler(param, beginIndex, endIndex));
-	}
+    /**
+     * <p>upper.</p>
+     *
+     * @param function a {@link org.torpedoquery.jpa.Function} object.
+     * @return a {@link org.torpedoquery.jpa.Function} object.
+     */
+    public static Function<String> upper(Function<String> function) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	/**
-	 * <p>substring.</p>
-	 *
-	 * @param param a {@link org.torpedoquery.jpa.Function} object.
-	 * @param beginIndex a int.
-	 * @param endIndex a int.
-	 * @return a {@link org.torpedoquery.jpa.Function} object.
-	 */
-	public static Function<String> substring(Function<String> param,
-			int beginIndex, int endIndex) {
-		return getTorpedoMethodHandler().handle(
-				new SubstringFunctionHandler(param, beginIndex, endIndex));
-	}
-	
+    /**
+     * <p>length.</p>
+     *
+     * @param field a {@link java.lang.String} object.
+     * @return a {@link org.torpedoquery.jpa.ComparableFunction} object.
+     */
+    public static ComparableFunction<Integer> length(String field) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
+    /**
+     * <p>length.</p>
+     *
+     * @param function a {@link org.torpedoquery.jpa.Function} object.
+     * @return a {@link org.torpedoquery.jpa.ComparableFunction} object.
+     */
+    public static ComparableFunction<Integer> length(Function<String> function) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    /**
+     * <p>substring.</p>
+     *
+     * @param param a {@link java.lang.String} object.
+     * @param beginIndex a int.
+     * @param endIndex a int.
+     * @return a {@link org.torpedoquery.jpa.Function} object.
+     */
+    public static Function<String> substring(String param, int beginIndex, int endIndex) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    /**
+     * <p>substring.</p>
+     *
+     * @param param a {@link org.torpedoquery.jpa.Function} object.
+     * @param beginIndex a int.
+     * @param endIndex a int.
+     * @return a {@link org.torpedoquery.jpa.Function} object.
+     */
+    public static Function<String> substring(Function<String> param, int beginIndex, int endIndex) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

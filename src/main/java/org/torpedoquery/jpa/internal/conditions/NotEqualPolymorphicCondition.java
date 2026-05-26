@@ -1,4 +1,3 @@
-
 /**
  * Copyright (C) 2011 Xavier Jodoin (xavier@jodoin.me)
  *
@@ -20,23 +19,24 @@
 package org.torpedoquery.jpa.internal.conditions;
 
 import org.torpedoquery.jpa.internal.Selector;
+
 public class NotEqualPolymorphicCondition<T> extends PolymorphicCondition<T> {
 
-	/**
-	 * <p>Constructor for NotEqualPolymorphicCondition.</p>
-	 *
-	 * @param selector a {@link org.torpedoquery.jpa.internal.Selector} object.
-	 * @param condition a {@link java.lang.Class} object.
-	 */
-	public NotEqualPolymorphicCondition(Selector selector,
-			Class<? extends T> condition) {
-		super(selector, condition);
-	}
+    /**
+     * <p>Constructor for NotEqualPolymorphicCondition.</p>
+     *
+     * @param selector a {@link org.torpedoquery.jpa.internal.Selector} object.
+     * @param condition a {@link java.lang.Class} object.
+     */
+    public NotEqualPolymorphicCondition(Selector selector, Class<? extends T> condition) {
+        super(selector, condition);
+    }
 
-	/** {@inheritDoc} */
-	@Override
-	protected String getComparator() {
-		return NotEqualCondition.NOT_EQUAL;
-	}
-
+    /**
+     * {@inheritDoc}
+     */
+    @Override
+    protected String getComparator() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

@@ -1,4 +1,3 @@
-
 /**
  * Copyright (C) 2011 Xavier Jodoin (xavier@jodoin.me)
  *
@@ -21,7 +20,6 @@ package org.torpedoquery.jpa.internal.handlers;
 
 import java.util.Deque;
 import java.util.Map;
-
 import org.torpedoquery.core.QueryBuilder;
 import org.torpedoquery.jpa.OnGoingCondition;
 import org.torpedoquery.jpa.internal.MethodCall;
@@ -31,77 +29,76 @@ import org.torpedoquery.jpa.internal.Selector;
 import org.torpedoquery.jpa.internal.conditions.ConditionBuilder;
 import org.torpedoquery.jpa.internal.conditions.LogicalCondition;
 import org.torpedoquery.jpa.internal.utils.WhereQueryConfigurator;
-public class WhereClauseHandler<T, E extends OnGoingCondition<T>> extends AbstractCallHandler<E>
-		implements QueryHandler<E>, ValueHandler<E> {
 
-	private final LogicalCondition logicalCondition;
-	private final QueryConfigurator<T> configurator;
-	private final Object param;
+public class WhereClauseHandler<T, E extends OnGoingCondition<T>> extends AbstractCallHandler<E> implements QueryHandler<E>, ValueHandler<E> {
 
-	/**
-	 * <p>
-	 * Constructor for WhereClauseHandler.
-	 * </p>
-	 *
-	 * @param param
-	 *            a {@link java.lang.Object} object.
-	 */
-	public WhereClauseHandler(Object param) {
-		this(param, null, new WhereQueryConfigurator<T>());
-	}
+    private final LogicalCondition logicalCondition;
 
-	/**
-	 * <p>
-	 * Constructor for WhereClauseHandler.
-	 * </p>
-	 *
-	 * @param param
-	 *            a {@link java.lang.Object} object.
-	 * @param configurator
-	 *            a {@link org.torpedoquery.jpa.internal.QueryConfigurator}
-	 *            object.
-	 */
-	public WhereClauseHandler(Object param, QueryConfigurator<T> configurator) {
-		this(param, null, configurator);
-	}
+    private final QueryConfigurator<T> configurator;
 
-	/**
-	 * <p>
-	 * Constructor for WhereClauseHandler.
-	 * </p>
-	 *
-	 * @param param
-	 *            a {@link java.lang.Object} object.
-	 * @param logicalCondition
-	 *            a
-	 *            {@link org.torpedoquery.jpa.internal.conditions.LogicalCondition}
-	 *            object.
-	 * @param configurator
-	 *            a {@link org.torpedoquery.jpa.internal.QueryConfigurator}
-	 *            object.
-	 */
-	public WhereClauseHandler(Object param, LogicalCondition logicalCondition, QueryConfigurator<T> configurator) {
-		this.param = param;
-		this.logicalCondition = logicalCondition;
-		this.configurator = configurator;
-	}
+    private final Object param;
 
-	/** {@inheritDoc} */
-	@Override
-	public E handleCall(Map<Object, QueryBuilder<?>> proxyQueryBuilders, Deque<MethodCall> methodCalls) {
+    /**
+     * <p>
+     * Constructor for WhereClauseHandler.
+     * </p>
+     *
+     * @param param
+     *            a {@link java.lang.Object} object.
+     */
+    public WhereClauseHandler(Object param) {
+        this(param, null, new WhereQueryConfigurator<T>());
+    }
 
-		return handleValue(this, proxyQueryBuilders, methodCalls.iterator(), param);
-	}
+    /**
+     * <p>
+     * Constructor for WhereClauseHandler.
+     * </p>
+     *
+     * @param param
+     *            a {@link java.lang.Object} object.
+     * @param configurator
+     *            a {@link org.torpedoquery.jpa.internal.QueryConfigurator}
+     *            object.
+     */
+    public WhereClauseHandler(Object param, QueryConfigurator<T> configurator) {
+        this(param, null, configurator);
+    }
 
-	/** {@inheritDoc} */
-	@Override
-	public E handle(TorpedoProxy proxy, QueryBuilder queryBuilder, Selector selector) {
-		
-		final ConditionBuilder<T> whereClause = logicalCondition != null
-				? new ConditionBuilder<>(logicalCondition, selector) : new ConditionBuilder<>(queryBuilder, selector);
+    /**
+     * <p>
+     * Constructor for WhereClauseHandler.
+     * </p>
+     *
+     * @param param
+     *            a {@link java.lang.Object} object.
+     * @param logicalCondition
+     *            a
+     *            {@link org.torpedoquery.jpa.internal.conditions.LogicalCondition}
+     *            object.
+     * @param configurator
+     *            a {@link org.torpedoquery.jpa.internal.QueryConfigurator}
+     *            object.
+     */
+    public WhereClauseHandler(Object param, LogicalCondition logicalCondition, QueryConfigurator<T> configurator) {
+        this.param = param;
+        this.logicalCondition = logicalCondition;
+        this.configurator = configurator;
+    }
 
-		configurator.configure(queryBuilder, whereClause);
+    /**
+     * {@inheritDoc}
+     */
+    @Override
+    public E handleCall(Map<Object, QueryBuilder<?>> proxyQueryBuilders, Deque<MethodCall> methodCalls) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-		return (E) whereClause;
-	}
+    /**
+     * {@inheritDoc}
+     */
+    @Override
+    public E handle(TorpedoProxy proxy, QueryBuilder queryBuilder, Selector selector) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

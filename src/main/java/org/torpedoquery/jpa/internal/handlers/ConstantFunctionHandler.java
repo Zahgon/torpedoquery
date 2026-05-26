@@ -1,4 +1,3 @@
-
 /**
  * Copyright (C) 2011 Xavier Jodoin (xavier@jodoin.me)
  *
@@ -22,46 +21,54 @@ package org.torpedoquery.jpa.internal.handlers;
 import java.util.Deque;
 import java.util.Map;
 import java.util.concurrent.atomic.AtomicInteger;
-
 import org.torpedoquery.core.QueryBuilder;
 import org.torpedoquery.jpa.Function;
 import org.torpedoquery.jpa.internal.MethodCall;
 import org.torpedoquery.jpa.internal.Parameter;
 import org.torpedoquery.jpa.internal.query.SelectorParameter;
+
 public class ConstantFunctionHandler<T> implements Function<T>, QueryHandler<Function<T>> {
 
-	private final Object constant;
+    private final Object constant;
 
-	/**
-	 * <p>Constructor for ConstantFunctionHandler.</p>
-	 *
-	 * @param constant a T object.
-	 */
-	public ConstantFunctionHandler(T constant) {
-		this.constant = constant;
-	}
+    /**
+     * <p>Constructor for ConstantFunctionHandler.</p>
+     *
+     * @param constant a T object.
+     */
+    public ConstantFunctionHandler(T constant) {
+        this.constant = constant;
+    }
 
-	/** {@inheritDoc} */
-	@Override
-	public String createQueryFragment(AtomicInteger incrementor) {
-		return constant.toString();
-	}
+    /**
+     * {@inheritDoc}
+     */
+    @Override
+    public String createQueryFragment(AtomicInteger incrementor) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	/** {@inheritDoc} */
-	@Override
-	public Function<T> handleCall(Map<Object, QueryBuilder<?>> proxyQueryBuilders, Deque<MethodCall> methods) {
-		return this;
-	}
+    /**
+     * {@inheritDoc}
+     */
+    @Override
+    public Function<T> handleCall(Map<Object, QueryBuilder<?>> proxyQueryBuilders, Deque<MethodCall> methods) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	/** {@inheritDoc} */
-	@Override
-	public Object getProxy() {
-		return null;
-	}
+    /**
+     * {@inheritDoc}
+     */
+    @Override
+    public Object getProxy() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	/** {@inheritDoc} */
-	@Override
-	public Parameter<T> generateParameter(T value) {
-		return new SelectorParameter<>(this);
-	}
+    /**
+     * {@inheritDoc}
+     */
+    @Override
+    public Parameter<T> generateParameter(T value) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

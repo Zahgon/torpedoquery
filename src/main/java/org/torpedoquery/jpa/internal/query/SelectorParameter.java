@@ -1,4 +1,3 @@
-
 /**
  * Copyright (C) 2011 Xavier Jodoin (xavier@jodoin.me)
  *
@@ -21,8 +20,8 @@ package org.torpedoquery.jpa.internal.query;
 
 import org.torpedoquery.jpa.internal.Parameter;
 import org.torpedoquery.jpa.internal.Selector;
-
 import java.util.concurrent.atomic.AtomicInteger;
+
 public class SelectorParameter<T> implements Parameter<T> {
 
     private final Selector selector;
@@ -36,10 +35,11 @@ public class SelectorParameter<T> implements Parameter<T> {
         this.selector = selector;
     }
 
-    /** {@inheritDoc} */
+    /**
+     * {@inheritDoc}
+     */
     @Override
     public String generate(AtomicInteger incrementor) {
-        return selector.createQueryFragment(incrementor);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

@@ -1,4 +1,3 @@
-
 /**
  * Copyright (C) 2011 Xavier Jodoin (xavier@jodoin.me)
  *
@@ -22,39 +21,41 @@ package org.torpedoquery.jpa.internal.conditions;
 import java.util.Arrays;
 import java.util.List;
 import java.util.concurrent.atomic.AtomicInteger;
-
 import org.torpedoquery.jpa.internal.Parameter;
 import org.torpedoquery.jpa.internal.Selector;
+
 public class InCondition<T> extends AbstractCondition<List<T>> {
 
-	private final Selector selector;
-	private final Parameter<List<T>> parameter;
+    private final Selector selector;
 
-	/**
-	 * <p>Constructor for InCondition.</p>
-	 *
-	 * @param selector a {@link org.torpedoquery.jpa.internal.Selector} object.
-	 * @param parameter a {@link org.torpedoquery.jpa.internal.Parameter} object.
-	 */
-	public InCondition(Selector selector, Parameter parameter) {
-		super(selector, Arrays.asList(parameter));
-		this.selector = selector;
-		this.parameter = parameter;
-	}
+    private final Parameter<List<T>> parameter;
 
-	/** {@inheritDoc} */
-	@Override
-	public String createQueryFragment(AtomicInteger incrementor) {
-		return selector.createQueryFragment(incrementor) + " " + getFragment() + " ( " + parameter.generate(incrementor) + " ) ";
-	}
+    /**
+     * <p>Constructor for InCondition.</p>
+     *
+     * @param selector a {@link org.torpedoquery.jpa.internal.Selector} object.
+     * @param parameter a {@link org.torpedoquery.jpa.internal.Parameter} object.
+     */
+    public InCondition(Selector selector, Parameter parameter) {
+        super(selector, Arrays.asList(parameter));
+        this.selector = selector;
+        this.parameter = parameter;
+    }
 
-	/**
-	 * <p>getFragment.</p>
-	 *
-	 * @return a {@link java.lang.String} object.
-	 */
-	protected String getFragment() {
-		return "in";
-	}
+    /**
+     * {@inheritDoc}
+     */
+    @Override
+    public String createQueryFragment(AtomicInteger incrementor) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
+    /**
+     * <p>getFragment.</p>
+     *
+     * @return a {@link java.lang.String} object.
+     */
+    protected String getFragment() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

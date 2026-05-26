@@ -1,4 +1,3 @@
-
 /**
  * Copyright (C) 2011 Xavier Jodoin (xavier@jodoin.me)
  *
@@ -22,33 +21,36 @@ package org.torpedoquery.jpa.internal.conditions;
 import java.util.Collections;
 import java.util.List;
 import java.util.concurrent.atomic.AtomicInteger;
-
 import org.torpedoquery.jpa.internal.Condition;
 import org.torpedoquery.jpa.internal.Parameter;
 import org.torpedoquery.jpa.internal.Selector;
+
 public class IsEmptyCondition implements Condition {
 
-	private final Selector selector;
+    private final Selector selector;
 
-	/**
-	 * <p>Constructor for IsEmptyCondition.</p>
-	 *
-	 * @param selector a {@link org.torpedoquery.jpa.internal.Selector} object.
-	 */
-	public IsEmptyCondition(Selector selector) {
-		this.selector = selector;
-	}
+    /**
+     * <p>Constructor for IsEmptyCondition.</p>
+     *
+     * @param selector a {@link org.torpedoquery.jpa.internal.Selector} object.
+     */
+    public IsEmptyCondition(Selector selector) {
+        this.selector = selector;
+    }
 
-	/** {@inheritDoc} */
-	@Override
-	public String createQueryFragment(AtomicInteger incrementor) {
-		return selector.createQueryFragment(incrementor) + " is empty ";
-	}
+    /**
+     * {@inheritDoc}
+     */
+    @Override
+    public String createQueryFragment(AtomicInteger incrementor) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	/** {@inheritDoc} */
-	@Override
-	public List<Parameter> getParameters() {
-		return Collections.emptyList();
-	}
-
+    /**
+     * {@inheritDoc}
+     */
+    @Override
+    public List<Parameter> getParameters() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

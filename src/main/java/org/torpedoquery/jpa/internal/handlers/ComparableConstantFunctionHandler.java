@@ -1,4 +1,3 @@
-
 /**
  * Copyright (C) 2011 Xavier Jodoin (xavier@jodoin.me)
  *
@@ -22,46 +21,54 @@ package org.torpedoquery.jpa.internal.handlers;
 import java.util.Deque;
 import java.util.Map;
 import java.util.concurrent.atomic.AtomicInteger;
-
 import org.torpedoquery.core.QueryBuilder;
 import org.torpedoquery.jpa.ComparableFunction;
 import org.torpedoquery.jpa.internal.MethodCall;
 import org.torpedoquery.jpa.internal.Parameter;
 import org.torpedoquery.jpa.internal.query.SelectorParameter;
+
 public class ComparableConstantFunctionHandler<T> implements ComparableFunction<T>, QueryHandler<ComparableFunction<T>> {
 
-	private final T constant;
+    private final T constant;
 
-	/**
-	 * <p>Constructor for ComparableConstantFunctionHandler.</p>
-	 *
-	 * @param constant a T object.
-	 */
-	public ComparableConstantFunctionHandler(T constant) {
-		this.constant = constant;
-	}
+    /**
+     * <p>Constructor for ComparableConstantFunctionHandler.</p>
+     *
+     * @param constant a T object.
+     */
+    public ComparableConstantFunctionHandler(T constant) {
+        this.constant = constant;
+    }
 
-	/** {@inheritDoc} */
-	@Override
-	public String createQueryFragment(AtomicInteger incrementor) {
-		return constant.toString();
-	}
+    /**
+     * {@inheritDoc}
+     */
+    @Override
+    public String createQueryFragment(AtomicInteger incrementor) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	/** {@inheritDoc} */
-	@Override
-	public ComparableFunction<T> handleCall(Map<Object, QueryBuilder<?>> proxyQueryBuilders, Deque<MethodCall> methods) {
-		return this;
-	}
+    /**
+     * {@inheritDoc}
+     */
+    @Override
+    public ComparableFunction<T> handleCall(Map<Object, QueryBuilder<?>> proxyQueryBuilders, Deque<MethodCall> methods) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	/** {@inheritDoc} */
-	@Override
-	public Object getProxy() {
-		return null;
-	}
+    /**
+     * {@inheritDoc}
+     */
+    @Override
+    public Object getProxy() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	/** {@inheritDoc} */
-	@Override
-	public Parameter<T> generateParameter(T value) {
-		return new SelectorParameter<>(this);
-	}
+    /**
+     * {@inheritDoc}
+     */
+    @Override
+    public Parameter<T> generateParameter(T value) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

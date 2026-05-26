@@ -1,4 +1,3 @@
-
 /**
  * Copyright (C) 2011 Xavier Jodoin (xavier@jodoin.me)
  *
@@ -20,32 +19,19 @@
 package org.torpedoquery.jpa.internal.utils;
 
 import java.beans.Introspector;
+
 public final class FieldUtils {
 
-	private FieldUtils() {
-	}
+    private FieldUtils() {
+    }
 
-	/**
-	 * <p>getFieldName.</p>
-	 *
-	 * @param method a {@link org.torpedoquery.jpa.internal.utils.SerializableMethod} object.
-	 * @return a {@link java.lang.String} object.
-	 */
-	public static String getFieldName(SerializableMethod method) {
-		
-		String name = method.getName();
-		
-		if(name.startsWith("get"))
-		{
-			name = name.substring(3);
-		}
-		else if(name.startsWith("is"))
-		{
-			name = name.substring(2);
-		}
-		
-		name = Introspector.decapitalize(name);
-			
-		return name;
-	}
+    /**
+     * <p>getFieldName.</p>
+     *
+     * @param method a {@link org.torpedoquery.jpa.internal.utils.SerializableMethod} object.
+     * @return a {@link java.lang.String} object.
+     */
+    public static String getFieldName(SerializableMethod method) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

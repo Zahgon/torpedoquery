@@ -1,4 +1,3 @@
-
 /**
  * Copyright (C) 2011 Xavier Jodoin (xavier@jodoin.me)
  *
@@ -21,40 +20,38 @@ package org.torpedoquery.jpa.internal.conditions;
 
 import java.util.List;
 import java.util.concurrent.atomic.AtomicInteger;
-
 import org.torpedoquery.jpa.internal.Condition;
 import org.torpedoquery.jpa.internal.Parameter;
+
 public class GroupingCondition implements Condition {
 
-	private final Condition condition;
+    private final Condition condition;
 
-	/**
-	 * <p>
-	 * Constructor for GroupingCondition.
-	 * </p>
-	 *
-	 * @param condition
-	 *            a {@link org.torpedoquery.jpa.internal.Condition} object.
-	 */
-	public GroupingCondition(Condition condition) {
-		this.condition = condition;
-	}
+    /**
+     * <p>
+     * Constructor for GroupingCondition.
+     * </p>
+     *
+     * @param condition
+     *            a {@link org.torpedoquery.jpa.internal.Condition} object.
+     */
+    public GroupingCondition(Condition condition) {
+        this.condition = condition;
+    }
 
-	/** {@inheritDoc} */
-	@Override
-	public String createQueryFragment(AtomicInteger incrementor) {
-		String queryFragment = condition.createQueryFragment(incrementor);
-		if (queryFragment != null && !queryFragment.isEmpty()) {
-			return "( " + queryFragment + " )";
-		} else {
-			return "";
-		}
-	}
+    /**
+     * {@inheritDoc}
+     */
+    @Override
+    public String createQueryFragment(AtomicInteger incrementor) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	/** {@inheritDoc} */
-	@Override
-	public List<Parameter> getParameters() {
-		return condition.getParameters();
-	}
-
+    /**
+     * {@inheritDoc}
+     */
+    @Override
+    public List<Parameter> getParameters() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

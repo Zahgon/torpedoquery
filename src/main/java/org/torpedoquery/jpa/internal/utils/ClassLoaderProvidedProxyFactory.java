@@ -1,4 +1,3 @@
-
 /**
  * Copyright (C) 2011 Xavier Jodoin (xavier@jodoin.me)
  *
@@ -20,21 +19,25 @@
 package org.torpedoquery.jpa.internal.utils;
 
 import javassist.util.proxy.ProxyFactory;
+
 public class ClassLoaderProvidedProxyFactory extends ProxyFactory {
-	private final ClassLoaderProvider classLoaderProvider;
 
-	/**
-	 * <p>Constructor for ClassLoaderProvidedProxyFactory.</p>
-	 *
-	 * @param classLoaderProvider a ClassLoaderProvider object.
-	 */
-	public ClassLoaderProvidedProxyFactory(ClassLoaderProvider classLoaderProvider) {
-		this.classLoaderProvider = classLoaderProvider;
-	}
+    private final ClassLoaderProvider classLoaderProvider;
 
-	/** {@inheritDoc} */
-	@Override
-	protected ClassLoader getClassLoader() {
-		return classLoaderProvider.get(this);
-	}
+    /**
+     * <p>Constructor for ClassLoaderProvidedProxyFactory.</p>
+     *
+     * @param classLoaderProvider a ClassLoaderProvider object.
+     */
+    public ClassLoaderProvidedProxyFactory(ClassLoaderProvider classLoaderProvider) {
+        this.classLoaderProvider = classLoaderProvider;
+    }
+
+    /**
+     * {@inheritDoc}
+     */
+    @Override
+    protected ClassLoader getClassLoader() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

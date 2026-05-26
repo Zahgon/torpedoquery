@@ -1,4 +1,3 @@
-
 /**
  * Copyright (C) 2011 Xavier Jodoin (xavier@jodoin.me)
  *
@@ -20,58 +19,57 @@
 package org.torpedoquery.jpa.internal.query;
 
 import java.util.concurrent.atomic.AtomicInteger;
-
 import org.torpedoquery.jpa.internal.Parameter;
+
 public class ValueParameter<T> implements Parameter<T> {
 
-	private final String fieldName;
-	private final T value;
-	private String name;
+    private final String fieldName;
 
-	/**
-	 * <p>Constructor for ValueParameter.</p>
-	 *
-	 * @param fieldName a {@link java.lang.String} object.
-	 * @param value a T object.
-	 */
-	public ValueParameter(String fieldName, T value) {
-		this.fieldName = fieldName;
-		this.value = value;
-	}
+    private final T value;
 
-	/*
+    private String name;
+
+    /**
+     * <p>Constructor for ValueParameter.</p>
+     *
+     * @param fieldName a {@link java.lang.String} object.
+     * @param value a T object.
+     */
+    public ValueParameter(String fieldName, T value) {
+        this.fieldName = fieldName;
+        this.value = value;
+    }
+
+    /*
 	 * (non-Javadoc)
 	 * 
 	 * @see
 	 * org.torpedoquery.jpa.internal.IParameter#generate(java.util.concurrent
 	 * .atomic.AtomicInteger)
 	 */
-	/** {@inheritDoc} */
-	@Override
-	public String generate(AtomicInteger incrementor) {
+    /**
+     * {@inheritDoc}
+     */
+    @Override
+    public String generate(AtomicInteger incrementor) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-		if (name == null) {
-			name = fieldName + "_" + incrementor.getAndIncrement();
-		}
-		return ":" + name;
-	}
+    /**
+     * <p>Getter for the field <code>name</code>.</p>
+     *
+     * @return a {@link java.lang.String} object.
+     */
+    public String getName() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	/**
-	 * <p>Getter for the field <code>name</code>.</p>
-	 *
-	 * @return a {@link java.lang.String} object.
-	 */
-	public String getName() {
-		return name;
-	}
-
-	/**
-	 * <p>Getter for the field <code>value</code>.</p>
-	 *
-	 * @return a T object.
-	 */
-	public T getValue() {
-		return value;
-	}
-
+    /**
+     * <p>Getter for the field <code>value</code>.</p>
+     *
+     * @return a T object.
+     */
+    public T getValue() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

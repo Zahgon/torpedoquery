@@ -1,4 +1,3 @@
-
 /**
  * Copyright (C) 2011 Xavier Jodoin (xavier@jodoin.me)
  *
@@ -21,53 +20,61 @@ package org.torpedoquery.jpa.internal.conditions;
 
 import org.torpedoquery.jpa.internal.Parameter;
 import org.torpedoquery.jpa.internal.Selector;
+
 public class LikeCondition<T> extends SingleParameterCondition<T> {
 
-	public static enum Type {
-		ANY {
-			@Override
-			public String wrap(String toMatch) {
-				return "%" + toMatch + "%";
-			}
-		},
-		STARTSWITH {
-			@Override
-			public String wrap(String toMatch) {
-				return toMatch + "%";
-			}
-		},
-		ENDSWITH {
-			@Override
-			public String wrap(String toMatch) {
-				return "%" + toMatch;
-			}
-		},
-		UNKNOW {
-			@Override
-			public String wrap(String toMatch) {
-				return toMatch;
-			}
-		};
+    public static enum Type {
 
-		public abstract String wrap(String toMatch);
-	}
+        ANY {
 
-	/**
-	 * <p>
-	 * Constructor for LikeCondition.
-	 * </p>
-	 *
-	 * @param selector a {@link org.torpedoquery.jpa.internal.Selector} object.
-	 * @param parameter a {@link org.torpedoquery.jpa.internal.Parameter} object.
-	 */
-	public LikeCondition(Selector selector, Parameter<T> parameter) {
-		super(selector, parameter);
-	}
+            @Override
+            public String wrap(String toMatch) {
+                throw new UnsupportedOperationException("STUB: not implemented");
+            }
+        }
+        , STARTSWITH {
 
-	/** {@inheritDoc} */
-	@Override
-	protected String getComparator() {
-		return "like";
-	}
+            @Override
+            public String wrap(String toMatch) {
+                throw new UnsupportedOperationException("STUB: not implemented");
+            }
+        }
+        , ENDSWITH {
 
+            @Override
+            public String wrap(String toMatch) {
+                throw new UnsupportedOperationException("STUB: not implemented");
+            }
+        }
+        , UNKNOW {
+
+            @Override
+            public String wrap(String toMatch) {
+                throw new UnsupportedOperationException("STUB: not implemented");
+            }
+        }
+        ;
+
+        public abstract String wrap(String toMatch);
+    }
+
+    /**
+     * <p>
+     * Constructor for LikeCondition.
+     * </p>
+     *
+     * @param selector a {@link org.torpedoquery.jpa.internal.Selector} object.
+     * @param parameter a {@link org.torpedoquery.jpa.internal.Parameter} object.
+     */
+    public LikeCondition(Selector selector, Parameter<T> parameter) {
+        super(selector, parameter);
+    }
+
+    /**
+     * {@inheritDoc}
+     */
+    @Override
+    protected String getComparator() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

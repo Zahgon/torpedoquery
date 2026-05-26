@@ -1,4 +1,3 @@
-
 /**
  * Copyright (C) 2011 Xavier Jodoin (xavier@jodoin.me)
  *
@@ -23,133 +22,116 @@ import java.io.Serializable;
 import java.lang.reflect.Method;
 import java.lang.reflect.Modifier;
 import java.util.Arrays;
+
 public class SerializableMethod implements Serializable {
 
-	private static final long serialVersionUID = 6005610965006048445L;
+    private static final long serialVersionUID = 6005610965006048445L;
 
-	private final Class<?> declaringClass;
-	private final String methodName;
-	private final Class<?>[] parameterTypes;
-	private final Class<?> returnType;
-	private final Class<?>[] exceptionTypes;
-	private final boolean isVarArgs;
-	private final boolean isAbstract;
+    private final Class<?> declaringClass;
 
-	/**
-	 * <p>Constructor for SerializableMethod.</p>
-	 *
-	 * @param method a {@link java.lang.reflect.Method} object.
-	 */
-	public SerializableMethod(Method method) {
-		declaringClass = method.getDeclaringClass();
-		methodName = method.getName();
-		parameterTypes = method.getParameterTypes();
-		returnType = method.getReturnType();
-		exceptionTypes = method.getExceptionTypes();
-		isVarArgs = method.isVarArgs();
-		isAbstract = (method.getModifiers() & Modifier.ABSTRACT) != 0;
-	}
+    private final String methodName;
 
-	/**
-	 * <p>getName.</p>
-	 *
-	 * @return a {@link java.lang.String} object.
-	 */
-	public String getName() {
-		return methodName;
-	}
+    private final Class<?>[] parameterTypes;
 
-	/**
-	 * <p>Getter for the field <code>returnType</code>.</p>
-	 *
-	 * @return a {@link java.lang.Class} object.
-	 */
-	public Class<?> getReturnType() {
-		return returnType;
-	}
+    private final Class<?> returnType;
 
-	/**
-	 * <p>Getter for the field <code>parameterTypes</code>.</p>
-	 *
-	 * @return an array of {@link java.lang.Class} objects.
-	 */
-	public Class<?>[] getParameterTypes() {
-		return parameterTypes;
-	}
+    private final Class<?>[] exceptionTypes;
 
-	/**
-	 * <p>Getter for the field <code>exceptionTypes</code>.</p>
-	 *
-	 * @return an array of {@link java.lang.Class} objects.
-	 */
-	public Class<?>[] getExceptionTypes() {
-		return exceptionTypes;
-	}
+    private final boolean isVarArgs;
 
-	/**
-	 * <p>isVarArgs.</p>
-	 *
-	 * @return a boolean.
-	 */
-	public boolean isVarArgs() {
-		return isVarArgs;
-	}
+    private final boolean isAbstract;
 
-	/**
-	 * <p>isAbstract.</p>
-	 *
-	 * @return a boolean.
-	 */
-	public boolean isAbstract() {
-		return isAbstract;
-	}
+    /**
+     * <p>Constructor for SerializableMethod.</p>
+     *
+     * @param method a {@link java.lang.reflect.Method} object.
+     */
+    public SerializableMethod(Method method) {
+        declaringClass = method.getDeclaringClass();
+        methodName = method.getName();
+        parameterTypes = method.getParameterTypes();
+        returnType = method.getReturnType();
+        exceptionTypes = method.getExceptionTypes();
+        isVarArgs = method.isVarArgs();
+        isAbstract = (method.getModifiers() & Modifier.ABSTRACT) != 0;
+    }
 
-	/**
-	 * <p>getJavaMethod.</p>
-	 *
-	 * @return a {@link java.lang.reflect.Method} object.
-	 */
-	public Method getJavaMethod() {
-		try {
-			return declaringClass.getDeclaredMethod(methodName, parameterTypes);
-		} catch (NoSuchMethodException | SecurityException e) {
-			throw new RuntimeException(e);
-		}
-	}
+    /**
+     * <p>getName.</p>
+     *
+     * @return a {@link java.lang.String} object.
+     */
+    public String getName() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	/** {@inheritDoc} */
-	@Override
-	public int hashCode() {
-		return 1;
-	}
+    /**
+     * <p>Getter for the field <code>returnType</code>.</p>
+     *
+     * @return a {@link java.lang.Class} object.
+     */
+    public Class<?> getReturnType() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	/** {@inheritDoc} */
-	@Override
-	public boolean equals(Object obj) {
-		if (this == obj)
-			return true;
-		if (obj == null)
-			return false;
-		if (getClass() != obj.getClass())
-			return false;
-		SerializableMethod other = (SerializableMethod) obj;
-		if (declaringClass == null) {
-			if (other.declaringClass != null)
-				return false;
-		} else if (!declaringClass.equals(other.declaringClass))
-			return false;
-		if (methodName == null) {
-			if (other.methodName != null)
-				return false;
-		} else if (!methodName.equals(other.methodName))
-			return false;
-		if (!Arrays.equals(parameterTypes, other.parameterTypes))
-			return false;
-		if (returnType == null) {
-			if (other.returnType != null)
-				return false;
-		} else if (!returnType.equals(other.returnType))
-			return false;
-		return true;
-	}
+    /**
+     * <p>Getter for the field <code>parameterTypes</code>.</p>
+     *
+     * @return an array of {@link java.lang.Class} objects.
+     */
+    public Class<?>[] getParameterTypes() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    /**
+     * <p>Getter for the field <code>exceptionTypes</code>.</p>
+     *
+     * @return an array of {@link java.lang.Class} objects.
+     */
+    public Class<?>[] getExceptionTypes() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    /**
+     * <p>isVarArgs.</p>
+     *
+     * @return a boolean.
+     */
+    public boolean isVarArgs() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    /**
+     * <p>isAbstract.</p>
+     *
+     * @return a boolean.
+     */
+    public boolean isAbstract() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    /**
+     * <p>getJavaMethod.</p>
+     *
+     * @return a {@link java.lang.reflect.Method} object.
+     */
+    public Method getJavaMethod() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    /**
+     * {@inheritDoc}
+     */
+    @Override
+    public int hashCode() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    /**
+     * {@inheritDoc}
+     */
+    @Override
+    public boolean equals(Object obj) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

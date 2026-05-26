@@ -1,4 +1,3 @@
-
 /**
  * Copyright (C) 2011 Xavier Jodoin (xavier@jodoin.me)
  *
@@ -20,21 +19,23 @@
 package org.torpedoquery.jpa.internal.handlers;
 
 import org.torpedoquery.jpa.ComparableFunction;
+
 public class IndexFunctionHandler extends BaseFunctionHandler<Integer, ComparableFunction<Integer>> implements ComparableFunction<Integer> {
 
-	/**
-	 * <p>Constructor for IndexFunctionHandler.</p>
-	 *
-	 * @param object a {@link java.lang.Object} object.
-	 */
-	public IndexFunctionHandler(Object object) {
-		super(object);
-	}
+    /**
+     * <p>Constructor for IndexFunctionHandler.</p>
+     *
+     * @param object a {@link java.lang.Object} object.
+     */
+    public IndexFunctionHandler(Object object) {
+        super(object);
+    }
 
-	/** {@inheritDoc} */
-	@Override
-	protected String getFunctionFormat() {
-		return "index(%1$s)";
-	}
-
+    /**
+     * {@inheritDoc}
+     */
+    @Override
+    protected String getFunctionFormat() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

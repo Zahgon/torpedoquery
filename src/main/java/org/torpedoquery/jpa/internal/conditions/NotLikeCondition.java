@@ -1,4 +1,3 @@
-
 /**
  * Copyright (C) 2011 Xavier Jodoin (xavier@jodoin.me)
  *
@@ -21,22 +20,24 @@ package org.torpedoquery.jpa.internal.conditions;
 
 import org.torpedoquery.jpa.internal.Parameter;
 import org.torpedoquery.jpa.internal.Selector;
+
 public class NotLikeCondition<T> extends LikeCondition<T> {
 
-	/**
-	 * <p>Constructor for NotLikeCondition.</p>
-	 *
-	 * @param selector a {@link org.torpedoquery.jpa.internal.Selector} object.
-	 * @param parameter a {@link org.torpedoquery.jpa.internal.Parameter} object.
-	 */
-	public NotLikeCondition(Selector selector, Parameter<T> parameter) {
-		super(selector,parameter);
-	}
+    /**
+     * <p>Constructor for NotLikeCondition.</p>
+     *
+     * @param selector a {@link org.torpedoquery.jpa.internal.Selector} object.
+     * @param parameter a {@link org.torpedoquery.jpa.internal.Parameter} object.
+     */
+    public NotLikeCondition(Selector selector, Parameter<T> parameter) {
+        super(selector, parameter);
+    }
 
-	/** {@inheritDoc} */
-	@Override
-	protected String getComparator() {
-		return "not " + super.getComparator();
-	}
-
+    /**
+     * {@inheritDoc}
+     */
+    @Override
+    protected String getComparator() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

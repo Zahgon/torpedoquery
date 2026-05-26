@@ -1,4 +1,3 @@
-
 /**
  * Copyright (C) 2011 Xavier Jodoin (xavier@jodoin.me)
  *
@@ -20,23 +19,23 @@
 package org.torpedoquery.jpa.internal.handlers;
 
 import org.torpedoquery.jpa.Function;
+
 public class DistinctFunctionHandler<T> extends BaseFunctionHandler<T, Function<T>> {
 
+    /**
+     * <p>Constructor for DistinctFunctionHandler.</p>
+     *
+     * @param param a {@link java.lang.Object} object.
+     */
+    public DistinctFunctionHandler(Object param) {
+        super(param);
+    }
 
-	/**
-	 * <p>Constructor for DistinctFunctionHandler.</p>
-	 *
-	 * @param param a {@link java.lang.Object} object.
-	 */
-	public DistinctFunctionHandler(Object param) {
-		super(param);
-	}
-
-	/** {@inheritDoc} */
-	@Override
-	protected String getFunctionFormat() {
-		return "distinct %1$s";
-	}
-
-	
+    /**
+     * {@inheritDoc}
+     */
+    @Override
+    protected String getFunctionFormat() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

@@ -1,4 +1,3 @@
-
 /**
  * Copyright (C) 2011 Xavier Jodoin (xavier@jodoin.me)
  *
@@ -20,99 +19,88 @@
 package org.torpedoquery.jpa.internal;
 
 import java.util.concurrent.atomic.AtomicReference;
-
 import org.torpedoquery.core.QueryBuilderFactory;
 import org.torpedoquery.jpa.internal.utils.MultiClassLoaderProvider;
 import org.torpedoquery.jpa.internal.utils.ProxyFactoryFactory;
 import org.torpedoquery.jpa.internal.utils.TorpedoMethodHandler;
+
 public final class TorpedoMagic {
 
-	private static final ThreadLocal<TorpedoProxy> query = new ThreadLocal<>();
-	private static AtomicReference<QueryBuilderFactory> factory = new AtomicReference<>(
-			new DefaultQueryBuilderFactory());
+    private static final ThreadLocal<TorpedoProxy> query = new ThreadLocal<>();
 
-	private static final ProxyFactoryFactory proxyFactoryFactory = new ProxyFactoryFactory(
-			new MultiClassLoaderProvider());
+    private static AtomicReference<QueryBuilderFactory> factory = new AtomicReference<>(new DefaultQueryBuilderFactory());
 
-	private TorpedoMagic() {
-	}
+    private static final ProxyFactoryFactory proxyFactoryFactory = new ProxyFactoryFactory(new MultiClassLoaderProvider());
 
-	/**
-	 * <p>
-	 * Setter for the field <code>query</code>.
-	 * </p>
-	 *
-	 * @param query a {@link org.torpedoquery.jpa.internal.TorpedoProxy} object.
-	 */
-	public static void setQuery(TorpedoProxy query) {
-		TorpedoMagic.query.set(query);
-	}
+    private TorpedoMagic() {
+    }
 
-	/**
-	 * <p>
-	 * getTorpedoMethodHandler.
-	 * </p>
-	 *
-	 * @return a {@link org.torpedoquery.jpa.internal.utils.TorpedoMethodHandler}
-	 *         object.
-	 * @param obj a {@link java.lang.Object} object.
-	 */
-	public static TorpedoMethodHandler getTorpedoMethodHandler(Object obj) {
-		if (obj instanceof TorpedoProxy) {
-			return ((TorpedoProxy) obj).getTorpedoMethodHandler();
-		} else {
-			return getTorpedoMethodHandler();
-		}
-	}
+    /**
+     * <p>
+     * Setter for the field <code>query</code>.
+     * </p>
+     *
+     * @param query a {@link org.torpedoquery.jpa.internal.TorpedoProxy} object.
+     */
+    public static void setQuery(TorpedoProxy query) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	/**
-	 * <p>getTorpedoMethodHandler.</p>
-	 *
-	 * @return a {@link org.torpedoquery.jpa.internal.utils.TorpedoMethodHandler} object.
-	 */
-	public static TorpedoMethodHandler getTorpedoMethodHandler() {
-		TorpedoProxy internalQuery = query.get();
-		if (internalQuery != null) {
-			return internalQuery.getTorpedoMethodHandler();
-		} else {
-			return null;
-		}
-	}
+    /**
+     * <p>
+     * getTorpedoMethodHandler.
+     * </p>
+     *
+     * @return a {@link org.torpedoquery.jpa.internal.utils.TorpedoMethodHandler}
+     *         object.
+     * @param obj a {@link java.lang.Object} object.
+     */
+    public static TorpedoMethodHandler getTorpedoMethodHandler(Object obj) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	/**
-	 * <p>
-	 * getQueryBuilderFactory.
-	 * </p>
-	 *
-	 * @return a {@link org.torpedoquery.core.QueryBuilderFactory} object.
-	 */
-	public static QueryBuilderFactory getQueryBuilderFactory() {
-		return factory.get();
-	}
+    /**
+     * <p>getTorpedoMethodHandler.</p>
+     *
+     * @return a {@link org.torpedoquery.jpa.internal.utils.TorpedoMethodHandler} object.
+     */
+    public static TorpedoMethodHandler getTorpedoMethodHandler() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	/**
-	 * <p>
-	 * setup.
-	 * </p>
-	 *
-	 * @param queryBuilderFactory a
-	 *                            {@link org.torpedoquery.core.QueryBuilderFactory}
-	 *                            object.
-	 */
-	public static void setup(QueryBuilderFactory queryBuilderFactory) {
-		factory.set(queryBuilderFactory);
-	}
+    /**
+     * <p>
+     * getQueryBuilderFactory.
+     * </p>
+     *
+     * @return a {@link org.torpedoquery.core.QueryBuilderFactory} object.
+     */
+    public static QueryBuilderFactory getQueryBuilderFactory() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	/**
-	 * <p>
-	 * getProxyfactoryfactory.
-	 * </p>
-	 *
-	 * @return a {@link org.torpedoquery.jpa.internal.utils.ProxyFactoryFactory}
-	 *         object.
-	 */
-	public static ProxyFactoryFactory getProxyfactoryfactory() {
-		return proxyFactoryFactory;
-	}
+    /**
+     * <p>
+     * setup.
+     * </p>
+     *
+     * @param queryBuilderFactory a
+     *                            {@link org.torpedoquery.core.QueryBuilderFactory}
+     *                            object.
+     */
+    public static void setup(QueryBuilderFactory queryBuilderFactory) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
+    /**
+     * <p>
+     * getProxyfactoryfactory.
+     * </p>
+     *
+     * @return a {@link org.torpedoquery.jpa.internal.utils.ProxyFactoryFactory}
+     *         object.
+     */
+    public static ProxyFactoryFactory getProxyfactoryfactory() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

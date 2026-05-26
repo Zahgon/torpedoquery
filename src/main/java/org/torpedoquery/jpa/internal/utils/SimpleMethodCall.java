@@ -1,4 +1,3 @@
-
 /**
  * Copyright (C) 2011 Xavier Jodoin (xavier@jodoin.me)
  *
@@ -20,62 +19,73 @@
 package org.torpedoquery.jpa.internal.utils;
 
 import java.lang.reflect.Method;
-
 import org.torpedoquery.jpa.internal.MethodCall;
 import org.torpedoquery.jpa.internal.TorpedoProxy;
+
 public class SimpleMethodCall implements MethodCall {
-	private final TorpedoProxy proxy;
-	private final SerializableMethod method;
 
-	/**
-	 * <p>Constructor for SimpleMethodCall.</p>
-	 *
-	 * @param proxy a {@link org.torpedoquery.jpa.internal.TorpedoProxy} object.
-	 * @param method a {@link java.lang.reflect.Method} object.
-	 */
-	public SimpleMethodCall(TorpedoProxy proxy, Method method) {
-		this.proxy = proxy;
-		this.method = new SerializableMethod(method);
-	}
+    private final TorpedoProxy proxy;
 
-	/*
+    private final SerializableMethod method;
+
+    /**
+     * <p>Constructor for SimpleMethodCall.</p>
+     *
+     * @param proxy a {@link org.torpedoquery.jpa.internal.TorpedoProxy} object.
+     * @param method a {@link java.lang.reflect.Method} object.
+     */
+    public SimpleMethodCall(TorpedoProxy proxy, Method method) {
+        this.proxy = proxy;
+        this.method = new SerializableMethod(method);
+    }
+
+    /*
 	 * (non-Javadoc)
 	 * 
 	 * @see org.torpedoquery.jpa.internal.MethodCallTmp#getProxy()
 	 */
-	/** {@inheritDoc} */
-	@Override
-	public TorpedoProxy getProxy() {
-		return proxy;
-	}
+    /**
+     * {@inheritDoc}
+     */
+    @Override
+    public TorpedoProxy getProxy() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	/*
+    /*
 	 * (non-Javadoc)
 	 * 
 	 * @see org.torpedoquery.jpa.internal.MethodCallTmp#getMethod()
 	 */
-	/** {@inheritDoc} */
-	@Override
-	public SerializableMethod getMethod() {
-		return method;
-	}
+    /**
+     * {@inheritDoc}
+     */
+    @Override
+    public SerializableMethod getMethod() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	/** {@inheritDoc} */
-	@Override
-	public String toString() {
-		return method.toString();
-	}
+    /**
+     * {@inheritDoc}
+     */
+    @Override
+    public String toString() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	/** {@inheritDoc} */
-	@Override
-	public String getFullPath() {
-		return FieldUtils.getFieldName(method);
-	}
+    /**
+     * {@inheritDoc}
+     */
+    @Override
+    public String getFullPath() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	/** {@inheritDoc} */
-	@Override
-	public String getParamName() {
-		return FieldUtils.getFieldName(method);
-	}
-
+    /**
+     * {@inheritDoc}
+     */
+    @Override
+    public String getParamName() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

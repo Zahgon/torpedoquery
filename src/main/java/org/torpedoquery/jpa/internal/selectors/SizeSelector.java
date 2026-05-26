@@ -1,4 +1,3 @@
-
 /**
  * Copyright (C) 2011 Xavier Jodoin (xavier@jodoin.me)
  *
@@ -20,32 +19,35 @@
 package org.torpedoquery.jpa.internal.selectors;
 
 import java.util.concurrent.atomic.AtomicInteger;
-
 import org.torpedoquery.jpa.internal.Parameter;
 import org.torpedoquery.jpa.internal.Selector;
+
 public class SizeSelector<T> implements Selector<T> {
 
-	private final Selector<T> selector;
+    private final Selector<T> selector;
 
-	/**
-	 * <p>Constructor for SizeSelector.</p>
-	 *
-	 * @param selector a {@link org.torpedoquery.jpa.internal.Selector} object.
-	 */
-	public SizeSelector(Selector selector) {
-		this.selector = selector;
-	}
+    /**
+     * <p>Constructor for SizeSelector.</p>
+     *
+     * @param selector a {@link org.torpedoquery.jpa.internal.Selector} object.
+     */
+    public SizeSelector(Selector selector) {
+        this.selector = selector;
+    }
 
-	/** {@inheritDoc} */
-	@Override
-	public String createQueryFragment(AtomicInteger incrementor) {
-		return selector.createQueryFragment(incrementor) + ".size";
-	}
+    /**
+     * {@inheritDoc}
+     */
+    @Override
+    public String createQueryFragment(AtomicInteger incrementor) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	/** {@inheritDoc} */
-	@Override
-	public Parameter<T> generateParameter(T value) {
-		return selector.generateParameter(value);
-	}
-
+    /**
+     * {@inheritDoc}
+     */
+    @Override
+    public Parameter<T> generateParameter(T value) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

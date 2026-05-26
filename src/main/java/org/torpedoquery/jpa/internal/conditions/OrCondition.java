@@ -1,4 +1,3 @@
-
 /**
  * Copyright (C) 2011 Xavier Jodoin (xavier@jodoin.me)
  *
@@ -20,21 +19,24 @@
 package org.torpedoquery.jpa.internal.conditions;
 
 import org.torpedoquery.jpa.internal.Condition;
+
 public class OrCondition extends LogicalElement {
 
-	/**
-	 * <p>Constructor for OrCondition.</p>
-	 *
-	 * @param left a {@link org.torpedoquery.jpa.internal.Condition} object.
-	 * @param right a {@link org.torpedoquery.jpa.internal.Condition} object.
-	 */
-	public OrCondition(Condition left, Condition right) {
-		super(left, right);
-	}
+    /**
+     * <p>Constructor for OrCondition.</p>
+     *
+     * @param left a {@link org.torpedoquery.jpa.internal.Condition} object.
+     * @param right a {@link org.torpedoquery.jpa.internal.Condition} object.
+     */
+    public OrCondition(Condition left, Condition right) {
+        super(left, right);
+    }
 
-	/** {@inheritDoc} */
-	@Override
-	protected String getCondition() {
-		return " or ";
-	}
+    /**
+     * {@inheritDoc}
+     */
+    @Override
+    protected String getCondition() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

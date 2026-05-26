@@ -1,4 +1,3 @@
-
 /**
  * Copyright (C) 2011 Xavier Jodoin (xavier@jodoin.me)
  *
@@ -20,300 +19,254 @@
 package org.torpedoquery.jpa.internal.query;
 
 import static org.torpedoquery.jpa.internal.conditions.ConditionHelper.getConditionClause;
-
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 import java.util.concurrent.atomic.AtomicInteger;
-
 import javax.persistence.Entity;
-
 import org.torpedoquery.core.QueryBuilder;
 import org.torpedoquery.jpa.OnGoingLogicalCondition;
 import org.torpedoquery.jpa.internal.Condition;
 import org.torpedoquery.jpa.internal.Join;
 import org.torpedoquery.jpa.internal.conditions.ConditionBuilder;
+
 public class DefaultQueryBuilder<T> implements QueryBuilder<T> {
-	private final Class<?> toQuery;
-	private final List<Join> joins = new ArrayList<>();
-	private ConditionBuilder<T> whereClause;
-	private ConditionBuilder<T> withClause;
 
-	private String alias;
-	private OrderBy orderBy;
-	private GroupBy groupBy;
+    private final Class<?> toQuery;
 
-	/**
-	 * <p>
-	 * Constructor for DefaultQueryBuilder.
-	 * </p>
-	 *
-	 * @param toQuery a {@link java.lang.Class} object.
-	 */
-	public DefaultQueryBuilder(Class<?> toQuery) {
-		this.toQuery = toQuery;
-	}
+    private final List<Join> joins = new ArrayList<>();
 
-	/** {@inheritDoc} */
-	@Override
-	public String getEntityName() {
+    private ConditionBuilder<T> whereClause;
 
-		Entity e = toQuery.getAnnotation(Entity.class);
-		if (e != null && e.name() != null && !e.name().trim().isEmpty())
-			return e.name();
-		else
-			return toQuery.getSimpleName();
-	}
+    private ConditionBuilder<T> withClause;
 
-	/*
+    private String alias;
+
+    private OrderBy orderBy;
+
+    private GroupBy groupBy;
+
+    /**
+     * <p>
+     * Constructor for DefaultQueryBuilder.
+     * </p>
+     *
+     * @param toQuery a {@link java.lang.Class} object.
+     */
+    public DefaultQueryBuilder(Class<?> toQuery) {
+        this.toQuery = toQuery;
+    }
+
+    /**
+     * {@inheritDoc}
+     */
+    @Override
+    public String getEntityName() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    /*
 	 * (non-Javadoc)
 	 * 
 	 * @see
 	 * org.torpedoquery.jpa.internal.query.QueryBuilder#appendOrderBy(java.lang.
 	 * StringBuilder, java.util.concurrent.atomic.AtomicInteger)
 	 */
-	/** {@inheritDoc} */
-	@Override
-	public String appendOrderBy(StringBuilder builder, AtomicInteger incrementor) {
+    /**
+     * {@inheritDoc}
+     */
+    @Override
+    public String appendOrderBy(StringBuilder builder, AtomicInteger incrementor) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-		if (orderBy != null) {
-			orderBy.createQueryFragment(builder, this, incrementor);
-		}
-
-		return builder.toString();
-	}
-
-	/*
+    /*
 	 * (non-Javadoc)
 	 * 
 	 * @see
 	 * org.torpedoquery.jpa.internal.query.QueryBuilder#appendGroupBy(java.lang.
 	 * StringBuilder, java.util.concurrent.atomic.AtomicInteger)
 	 */
-	/** {@inheritDoc} */
-	@Override
-	public String appendGroupBy(StringBuilder builder, AtomicInteger incrementor) {
+    /**
+     * {@inheritDoc}
+     */
+    @Override
+    public String appendGroupBy(StringBuilder builder, AtomicInteger incrementor) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-		if (groupBy != null) {
-			groupBy.createQueryFragment(builder, incrementor);
-		}
-
-		for (Join join : joins) {
-			join.appendGroupBy(builder, incrementor);
-		}
-
-		return builder.toString();
-	}
-
-	/*
+    /*
 	 * (non-Javadoc)
 	 * 
 	 * @see org.torpedoquery.jpa.internal.query.QueryBuilder#appendWhereClause(java.
 	 * lang.StringBuilder, java.util.concurrent.atomic.AtomicInteger)
 	 */
-	/** {@inheritDoc} */
-	@Override
-	public StringBuilder appendWhereClause(StringBuilder builder, AtomicInteger incrementor) {
+    /**
+     * {@inheritDoc}
+     */
+    @Override
+    public StringBuilder appendWhereClause(StringBuilder builder, AtomicInteger incrementor) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-		Condition whereClauseCondition = getConditionClause(whereClause);
-
-		if (whereClauseCondition != null) {
-			if (builder.length() == 0) {
-				builder.append(" where ").append(whereClauseCondition.createQueryFragment(incrementor)).append(' ');
-			} else {
-				builder.append("and ").append(whereClauseCondition.createQueryFragment(incrementor)).append(' ');
-			}
-		}
-
-		for (Join join : joins) {
-			join.appendWhereClause(builder, incrementor);
-		}
-
-		return builder;
-	}
-
-	/*
+    /*
 	 * (non-Javadoc)
 	 * 
 	 * @see org.torpedoquery.jpa.internal.query.QueryBuilder#getAlias(java.util.
 	 * concurrent.atomic.AtomicInteger)
 	 */
-	/** {@inheritDoc} */
-	@Override
-	public String getAlias(AtomicInteger incrementor) {
-		if (alias == null) {
-			final char[] charArray = getEntityName().toCharArray();
+    /**
+     * {@inheritDoc}
+     */
+    @Override
+    public String getAlias(AtomicInteger incrementor) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-			charArray[0] = Character.toLowerCase(charArray[0]);
-			alias = new String(charArray) + "_" + incrementor.getAndIncrement();
-		}
-		return alias;
-	}
-
-	/*
+    /*
 	 * (non-Javadoc)
 	 * 
 	 * @see
 	 * org.torpedoquery.jpa.internal.query.QueryBuilder#addJoin(org.torpedoquery
 	 * .jpa.internal.Join)
 	 */
-	/** {@inheritDoc} */
-	@Override
-	public void addJoin(Join innerJoin) {
-		joins.add(innerJoin);
-	}
+    /**
+     * {@inheritDoc}
+     */
+    @Override
+    public void addJoin(Join innerJoin) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	/*
+    /*
 	 * (non-Javadoc)
 	 * 
 	 * @see org.torpedoquery.jpa.internal.query.QueryBuilder#hasSubJoin()
 	 */
-	/** {@inheritDoc} */
-	@Override
-	public boolean hasSubJoin() {
-		return !joins.isEmpty();
-	}
+    /**
+     * {@inheritDoc}
+     */
+    @Override
+    public boolean hasSubJoin() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	/*
+    /*
 	 * (non-Javadoc)
 	 * 
 	 * @see org.torpedoquery.jpa.internal.query.QueryBuilder#getJoins(java.util.
 	 * concurrent.atomic.AtomicInteger)
 	 */
-	/** {@inheritDoc} */
-	@Override
-	public String getJoins(AtomicInteger incrementor) {
+    /**
+     * {@inheritDoc}
+     */
+    @Override
+    public String getJoins(AtomicInteger incrementor) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-		StringBuilder builder = new StringBuilder();
-
-		for (Join join : joins) {
-			builder.append(join.getJoin(getAlias(incrementor), incrementor));
-		}
-
-		return builder.toString();
-	}
-
-	/*
+    /*
 	 * (non-Javadoc)
 	 * 
 	 * @see org.torpedoquery.jpa.internal.query.QueryBuilder#setWhereClause(org.
 	 * torpedoquery.jpa.internal.conditions.ConditionBuilder)
 	 */
-	/** {@inheritDoc} */
-	@Override
-	public void setWhereClause(ConditionBuilder<T> whereClause) {
+    /**
+     * {@inheritDoc}
+     */
+    @Override
+    public void setWhereClause(ConditionBuilder<T> whereClause) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-		if (this.whereClause != null) {
-			throw new IllegalArgumentException("You cannot have more than one WhereClause by query");
-		}
-
-		this.whereClause = whereClause;
-	}
-
-	/*
+    /*
 	 * (non-Javadoc)
 	 * 
 	 * @see org.torpedoquery.jpa.internal.query.QueryBuilder#getValueParameters()
 	 */
-	/** {@inheritDoc} */
-	@Override
-	public List<ValueParameter<?>> getValueParameters() {
-		List<ValueParameter<?>> valueParameters = new ArrayList<>();
+    /**
+     * {@inheritDoc}
+     */
+    @Override
+    public List<ValueParameter<?>> getValueParameters() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-		Condition whereClauseCondition = getConditionClause(whereClause);
+    private static void feedValueParameters(List<ValueParameter<?>> valueParameters, Condition clauseCondition) {
+        if (clauseCondition != null) {
+            valueParameters.addAll(clauseCondition.getValueParameters());
+        }
+    }
 
-		feedValueParameters(valueParameters, whereClauseCondition);
+    /**
+     * {@inheritDoc}
+     */
+    @Override
+    public void setOrderBy(OrderBy orderBy) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-		Condition withConditionClause = getConditionClause(withClause);
-
-		feedValueParameters(valueParameters, withConditionClause);
-
-		for (Join join : joins) {
-			List<ValueParameter<?>> params = join.getParams();
-			valueParameters.addAll(params);
-		}
-
-		if (groupBy != null) {
-			Condition groupByCondition = groupBy.getCondition();
-			feedValueParameters(valueParameters, groupByCondition);
-		}
-
-		return valueParameters;
-	}
-
-	private static void feedValueParameters(List<ValueParameter<?>> valueParameters, Condition clauseCondition) {
-		if (clauseCondition != null) {
-			valueParameters.addAll(clauseCondition.getValueParameters());
-		}
-	}
-
-	/** {@inheritDoc} */
-	@Override
-	public void setOrderBy(OrderBy orderBy) {
-		this.orderBy = orderBy;
-	}
-
-	/*
+    /*
 	 * (non-Javadoc)
 	 * 
 	 * @see org.torpedoquery.jpa.internal.query.QueryBuilder#setGroupBy(org.
 	 * torpedoquery.jpa.internal.query.GroupBy)
 	 */
-	/** {@inheritDoc} */
-	@Override
-	public void setGroupBy(GroupBy groupBy) {
-		this.groupBy = groupBy;
-	}
+    /**
+     * {@inheritDoc}
+     */
+    @Override
+    public void setGroupBy(GroupBy groupBy) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	/*
+    /*
 	 * (non-Javadoc)
 	 * 
 	 * @see org.torpedoquery.jpa.internal.query.QueryBuilder#setWithClause(org.
 	 * torpedoquery.jpa.internal.conditions.ConditionBuilder)
 	 */
-	/** {@inheritDoc} */
-	@Override
-	public void setWithClause(ConditionBuilder<T> withClause) {
-		this.withClause = withClause;
-	}
+    /**
+     * {@inheritDoc}
+     */
+    @Override
+    public void setWithClause(ConditionBuilder<T> withClause) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	/*
+    /*
 	 * (non-Javadoc)
 	 * 
 	 * @see org.torpedoquery.jpa.internal.query.QueryBuilder#hasWithClause()
 	 */
-	/** {@inheritDoc} */
-	@Override
-	public boolean hasWithClause() {
-		return withClause != null;
-	}
+    /**
+     * {@inheritDoc}
+     */
+    @Override
+    public boolean hasWithClause() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	/*
+    /*
 	 * (non-Javadoc)
 	 * 
 	 * @see
 	 * org.torpedoquery.jpa.internal.query.QueryBuilder#getWithClause(java.util.
 	 * concurrent.atomic.AtomicInteger)
 	 */
-	/** {@inheritDoc} */
-	@Override
-	public String getWithClause(AtomicInteger incrementor) {
+    /**
+     * {@inheritDoc}
+     */
+    @Override
+    public String getWithClause(AtomicInteger incrementor) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-		StringBuilder builder = new StringBuilder();
-		Condition with = getConditionClause(withClause);
-
-		if (with != null) {
-			builder.append(" with ").append(with.createQueryFragment(incrementor)).append(' ');
-		}
-
-		return builder.toString();
-	}
-
-	/** {@inheritDoc} */
-	@Override
-	public Optional<OnGoingLogicalCondition> condition() {
-		return Optional.ofNullable(Optional.ofNullable(whereClause).orElse(withClause))
-				.map(ConditionBuilder::getLogicalCondition);
-	}
-
+    /**
+     * {@inheritDoc}
+     */
+    @Override
+    public Optional<OnGoingLogicalCondition> condition() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

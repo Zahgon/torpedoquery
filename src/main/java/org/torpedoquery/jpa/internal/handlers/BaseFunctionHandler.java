@@ -1,4 +1,3 @@
-
 /**
  * Copyright (C) 2011 Xavier Jodoin (xavier@jodoin.me)
  *
@@ -22,7 +21,6 @@ package org.torpedoquery.jpa.internal.handlers;
 import java.util.Deque;
 import java.util.Map;
 import java.util.concurrent.atomic.AtomicInteger;
-
 import org.torpedoquery.core.QueryBuilder;
 import org.torpedoquery.jpa.ComparableFunction;
 import org.torpedoquery.jpa.Function;
@@ -31,60 +29,70 @@ import org.torpedoquery.jpa.internal.Parameter;
 import org.torpedoquery.jpa.internal.TorpedoProxy;
 import org.torpedoquery.jpa.internal.Selector;
 import org.torpedoquery.jpa.internal.TorpedoMagic;
+
 public abstract class BaseFunctionHandler<T, F extends Function<T>> extends AbstractCallHandler<F> implements QueryHandler<F>, ComparableFunction<T>, ValueHandler<F> {
 
-	private Selector selector;
-	private QueryBuilder<T> queryBuilder;
-	private final Object value;
-	private TorpedoProxy proxy;
+    private Selector selector;
 
-	/**
-	 * <p>Constructor for BaseFunctionHandler.</p>
-	 *
-	 * @param value a {@link java.lang.Object} object.
-	 */
-	public BaseFunctionHandler(Object value) {
-		this.value = value;
-	}
+    private QueryBuilder<T> queryBuilder;
 
-	/** {@inheritDoc} */
-	@Override
-	public String createQueryFragment(AtomicInteger incrementor) {
-		return String.format(getFunctionFormat(), selector.createQueryFragment(incrementor));
-	}
+    private final Object value;
 
-	/** {@inheritDoc} */
-	@Override
-	public Object getProxy() {
-		return proxy;
-	}
+    private TorpedoProxy proxy;
 
-	/** {@inheritDoc} */
-	@Override
-	public F handleCall(Map<Object, QueryBuilder<?>> proxyQueryBuilders, Deque<MethodCall> methods) {
-		return handleValue(this, proxyQueryBuilders, methods.iterator(), value);
-	}
+    /**
+     * <p>Constructor for BaseFunctionHandler.</p>
+     *
+     * @param value a {@link java.lang.Object} object.
+     */
+    public BaseFunctionHandler(Object value) {
+        this.value = value;
+    }
 
-	/** {@inheritDoc} */
-	@Override
-	public F handle(TorpedoProxy proxy, QueryBuilder queryBuilder, Selector selector) {
-		this.proxy = proxy;
-		this.queryBuilder = queryBuilder;
-		this.selector = selector;
-		return (F) this;
-	}
+    /**
+     * {@inheritDoc}
+     */
+    @Override
+    public String createQueryFragment(AtomicInteger incrementor) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	/**
-	 * <p>getFunctionFormat.</p>
-	 *
-	 * @return a {@link java.lang.String} object.
-	 */
-	protected abstract String getFunctionFormat();
+    /**
+     * {@inheritDoc}
+     */
+    @Override
+    public Object getProxy() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	/** {@inheritDoc} */
-	@Override
-	public Parameter<T> generateParameter(T value) {
-		return TorpedoMagic.getTorpedoMethodHandler().handle(new ParameterQueryHandler<T>("function",value));
-	}
+    /**
+     * {@inheritDoc}
+     */
+    @Override
+    public F handleCall(Map<Object, QueryBuilder<?>> proxyQueryBuilders, Deque<MethodCall> methods) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
+    /**
+     * {@inheritDoc}
+     */
+    @Override
+    public F handle(TorpedoProxy proxy, QueryBuilder queryBuilder, Selector selector) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    /**
+     * <p>getFunctionFormat.</p>
+     *
+     * @return a {@link java.lang.String} object.
+     */
+    protected abstract String getFunctionFormat();
+
+    /**
+     * {@inheritDoc}
+     */
+    @Override
+    public Parameter<T> generateParameter(T value) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

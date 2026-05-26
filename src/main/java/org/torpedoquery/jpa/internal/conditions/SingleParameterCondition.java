@@ -1,4 +1,3 @@
-
 /**
  * Copyright (C) 2011 Xavier Jodoin (xavier@jodoin.me)
  *
@@ -21,35 +20,36 @@ package org.torpedoquery.jpa.internal.conditions;
 
 import java.util.Arrays;
 import java.util.concurrent.atomic.AtomicInteger;
-
 import org.torpedoquery.jpa.internal.Parameter;
 import org.torpedoquery.jpa.internal.Selector;
+
 public abstract class SingleParameterCondition<T> extends AbstractCondition<T> {
 
-	private final Parameter<T> parameter;
+    private final Parameter<T> parameter;
 
-	/**
-	 * <p>Constructor for SingleParameterCondition.</p>
-	 *
-	 * @param selector a {@link org.torpedoquery.jpa.internal.Selector} object.
-	 * @param parameter a {@link org.torpedoquery.jpa.internal.Parameter} object.
-	 */
-	public SingleParameterCondition(Selector selector, Parameter parameter) {
-		super(selector, Arrays.asList(parameter));
-		this.parameter = parameter;
-	}
+    /**
+     * <p>Constructor for SingleParameterCondition.</p>
+     *
+     * @param selector a {@link org.torpedoquery.jpa.internal.Selector} object.
+     * @param parameter a {@link org.torpedoquery.jpa.internal.Parameter} object.
+     */
+    public SingleParameterCondition(Selector selector, Parameter parameter) {
+        super(selector, Arrays.asList(parameter));
+        this.parameter = parameter;
+    }
 
-	/** {@inheritDoc} */
-	@Override
-	public String createQueryFragment(AtomicInteger incrementor) {
-		return getSelector().createQueryFragment(incrementor) + " " + getComparator() + " " + parameter.generate(incrementor);
-	}
+    /**
+     * {@inheritDoc}
+     */
+    @Override
+    public String createQueryFragment(AtomicInteger incrementor) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	/**
-	 * <p>getComparator.</p>
-	 *
-	 * @return a {@link java.lang.String} object.
-	 */
-	protected abstract String getComparator();
-
+    /**
+     * <p>getComparator.</p>
+     *
+     * @return a {@link java.lang.String} object.
+     */
+    protected abstract String getComparator();
 }

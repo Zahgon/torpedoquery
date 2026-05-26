@@ -1,4 +1,3 @@
-
 /**
  * Copyright (C) 2011 Xavier Jodoin (xavier@jodoin.me)
  *
@@ -20,36 +19,38 @@
 package org.torpedoquery.jpa.internal.handlers;
 
 import org.torpedoquery.jpa.ComparableFunction;
-public class CustomFunctionHandler<T> extends
-		BaseFunctionHandler<T, ComparableFunction<T>> {
 
-	private final String name;
-	private String functionFormat;
+public class CustomFunctionHandler<T> extends BaseFunctionHandler<T, ComparableFunction<T>> {
 
-	/**
-	 * <p>Constructor for CustomFunctionHandler.</p>
-	 *
-	 * @param name a {@link java.lang.String} object.
-	 * @param value a {@link java.lang.Object} object.
-	 */
-	public CustomFunctionHandler(String name, Object value) {
-		super(value);
-		this.name = name;
-	}
+    private final String name;
 
-	/** {@inheritDoc} */
-	@Override
-	protected String getFunctionFormat() {
-		return functionFormat != null ? functionFormat : name + "(%1$s)";
-	}
+    private String functionFormat;
 
-	/**
-	 * <p>Setter for the field <code>functionFormat</code>.</p>
-	 *
-	 * @param functionFormat a {@link java.lang.String} object.
-	 */
-	public void setFunctionFormat(String functionFormat) {
-		this.functionFormat = functionFormat;
-	}
+    /**
+     * <p>Constructor for CustomFunctionHandler.</p>
+     *
+     * @param name a {@link java.lang.String} object.
+     * @param value a {@link java.lang.Object} object.
+     */
+    public CustomFunctionHandler(String name, Object value) {
+        super(value);
+        this.name = name;
+    }
 
+    /**
+     * {@inheritDoc}
+     */
+    @Override
+    protected String getFunctionFormat() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    /**
+     * <p>Setter for the field <code>functionFormat</code>.</p>
+     *
+     * @param functionFormat a {@link java.lang.String} object.
+     */
+    public void setFunctionFormat(String functionFormat) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

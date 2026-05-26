@@ -1,4 +1,3 @@
-
 /**
  * Copyright (C) 2011 Xavier Jodoin (xavier@jodoin.me)
  *
@@ -22,21 +21,24 @@ package org.torpedoquery.jpa.internal.conditions;
 import org.torpedoquery.core.QueryBuilder;
 import org.torpedoquery.jpa.Query;
 import org.torpedoquery.jpa.internal.Selector;
+
 public class NotInSubQueryCondition<T> extends InSubQueryCondition<T> {
 
-	/**
-	 * <p>Constructor for NotInSubQueryCondition.</p>
-	 *
-	 * @param selector a {@link org.torpedoquery.jpa.internal.Selector} object.
-	 * @param query a {@link org.torpedoquery.core.QueryBuilder} object.
-	 */
-	public NotInSubQueryCondition(Selector selector, Query query) {
-		super(selector, query);
-	}
+    /**
+     * <p>Constructor for NotInSubQueryCondition.</p>
+     *
+     * @param selector a {@link org.torpedoquery.jpa.internal.Selector} object.
+     * @param query a {@link org.torpedoquery.core.QueryBuilder} object.
+     */
+    public NotInSubQueryCondition(Selector selector, Query query) {
+        super(selector, query);
+    }
 
-	/** {@inheritDoc} */
-	@Override
-	protected String getFragment() {
-		return "not " + super.getFragment();
-	}
+    /**
+     * {@inheritDoc}
+     */
+    @Override
+    protected String getFragment() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

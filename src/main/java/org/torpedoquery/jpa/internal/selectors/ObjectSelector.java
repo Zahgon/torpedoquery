@@ -1,4 +1,3 @@
-
 /**
  * Copyright (C) 2011 Xavier Jodoin (xavier@jodoin.me)
  *
@@ -20,34 +19,37 @@
 package org.torpedoquery.jpa.internal.selectors;
 
 import java.util.concurrent.atomic.AtomicInteger;
-
 import org.torpedoquery.core.QueryBuilder;
 import org.torpedoquery.jpa.internal.Parameter;
 import org.torpedoquery.jpa.internal.Selector;
 import org.torpedoquery.jpa.internal.query.SelectorParameter;
+
 public class ObjectSelector<T> implements Selector<T> {
 
-	private final QueryBuilder<?> builder;
+    private final QueryBuilder<?> builder;
 
-	/**
-	 * <p>Constructor for ObjectSelector.</p>
-	 *
-	 * @param builder a {@link org.torpedoquery.core.QueryBuilder} object.
-	 */
-	public ObjectSelector(QueryBuilder<?> builder) {
-		this.builder = builder;
-	}
+    /**
+     * <p>Constructor for ObjectSelector.</p>
+     *
+     * @param builder a {@link org.torpedoquery.core.QueryBuilder} object.
+     */
+    public ObjectSelector(QueryBuilder<?> builder) {
+        this.builder = builder;
+    }
 
-	/** {@inheritDoc} */
-	@Override
-	public String createQueryFragment(AtomicInteger incrementor) {
-		return builder.getAlias(incrementor);
-	}
+    /**
+     * {@inheritDoc}
+     */
+    @Override
+    public String createQueryFragment(AtomicInteger incrementor) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	/** {@inheritDoc} */
-	@Override
-	public Parameter<T> generateParameter(Object value) {
-		return new SelectorParameter<>(this);
-	}
-
+    /**
+     * {@inheritDoc}
+     */
+    @Override
+    public Parameter<T> generateParameter(Object value) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

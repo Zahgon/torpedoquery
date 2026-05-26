@@ -1,4 +1,3 @@
-
 /**
  * Copyright (C) 2011 Xavier Jodoin (xavier@jodoin.me)
  *
@@ -22,12 +21,14 @@ package org.torpedoquery.jpa.internal.utils;
 import org.torpedoquery.core.QueryBuilder;
 import org.torpedoquery.jpa.internal.QueryConfigurator;
 import org.torpedoquery.jpa.internal.conditions.ConditionBuilder;
+
 public class WhereQueryConfigurator<T> implements QueryConfigurator<T> {
 
-	/** {@inheritDoc} */
-	@Override
-	public void configure(QueryBuilder<T> builder, ConditionBuilder<T> condition) {
-		builder.setWhereClause(condition);
-	}
-
+    /**
+     * {@inheritDoc}
+     */
+    @Override
+    public void configure(QueryBuilder<T> builder, ConditionBuilder<T> condition) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

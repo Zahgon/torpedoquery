@@ -1,4 +1,3 @@
-
 /**
  * Copyright (C) 2011 Xavier Jodoin (xavier@jodoin.me)
  *
@@ -22,12 +21,14 @@ package org.torpedoquery.jpa.internal;
 import org.torpedoquery.core.QueryBuilder;
 import org.torpedoquery.core.QueryBuilderFactory;
 import org.torpedoquery.jpa.internal.query.DefaultQueryBuilder;
+
 public class DefaultQueryBuilderFactory implements QueryBuilderFactory {
 
-	/** {@inheritDoc} */
-	@Override
-	public <T> QueryBuilder<T> create(Class<T> toQuery) {
-		return new DefaultQueryBuilder<>(toQuery);
-	}
-
+    /**
+     * {@inheritDoc}
+     */
+    @Override
+    public <T> QueryBuilder<T> create(Class<T> toQuery) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

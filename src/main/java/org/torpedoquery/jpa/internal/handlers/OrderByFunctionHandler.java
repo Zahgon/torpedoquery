@@ -1,4 +1,3 @@
-
 /**
  * Copyright (C) 2011 Xavier Jodoin (xavier@jodoin.me)
  *
@@ -22,56 +21,56 @@ package org.torpedoquery.jpa.internal.handlers;
 import java.util.Deque;
 import java.util.Map;
 import java.util.concurrent.atomic.AtomicInteger;
-
 import org.torpedoquery.core.QueryBuilder;
 import org.torpedoquery.jpa.Function;
 import org.torpedoquery.jpa.internal.MethodCall;
 import org.torpedoquery.jpa.internal.Parameter;
 import org.torpedoquery.jpa.internal.selectors.SimpleMethodCallSelector;
+
 public abstract class OrderByFunctionHandler<T> implements QueryHandler<Function<T>>, Function<T> {
 
-	private MethodCall method;
-	private Object proxy;
-	private QueryBuilder queryBuilder;
+    private MethodCall method;
 
-	/** {@inheritDoc} */
-	@Override
-	public String createQueryFragment(AtomicInteger incrementor) {
+    private Object proxy;
 
-		SimpleMethodCallSelector simpleMethodCallSelector = new SimpleMethodCallSelector(queryBuilder, method);
-		return simpleMethodCallSelector.createQueryFragment(incrementor) + " " + getFunctionName();
-	}
+    private QueryBuilder queryBuilder;
 
-	/** {@inheritDoc} */
-	@Override
-	public Object getProxy() {
-		return proxy;
-	}
+    /**
+     * {@inheritDoc}
+     */
+    @Override
+    public String createQueryFragment(AtomicInteger incrementor) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	/** {@inheritDoc} */
-	@Override
-	public Function<T> handleCall(Map<Object, QueryBuilder<?>> proxyQueryBuilders, Deque<MethodCall> methods) {
+    /**
+     * {@inheritDoc}
+     */
+    @Override
+    public Object getProxy() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-		if (!methods.isEmpty()) {
-			method = methods.pollFirst();
-			proxy = method.getProxy();
-			queryBuilder = proxyQueryBuilders.get(proxy);
-		}
+    /**
+     * {@inheritDoc}
+     */
+    @Override
+    public Function<T> handleCall(Map<Object, QueryBuilder<?>> proxyQueryBuilders, Deque<MethodCall> methods) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-		return this;
-	}
+    /**
+     * <p>getFunctionName.</p>
+     *
+     * @return a {@link java.lang.String} object.
+     */
+    protected abstract String getFunctionName();
 
-	/**
-	 * <p>getFunctionName.</p>
-	 *
-	 * @return a {@link java.lang.String} object.
-	 */
-	protected abstract String getFunctionName();
-
-	/** {@inheritDoc} */
-	@Override
-	public Parameter generateParameter(Object value) {
-		return null;
-	}
-
+    /**
+     * {@inheritDoc}
+     */
+    @Override
+    public Parameter generateParameter(Object value) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

@@ -1,4 +1,3 @@
-
 /**
  * Copyright (C) 2011 Xavier Jodoin (xavier@jodoin.me)
  *
@@ -21,7 +20,6 @@ package org.torpedoquery.jpa.internal.handlers;
 
 import java.util.Deque;
 import java.util.Map;
-
 import org.torpedoquery.core.QueryBuilder;
 import org.torpedoquery.jpa.ComparableFunction;
 import org.torpedoquery.jpa.Function;
@@ -33,97 +31,104 @@ import org.torpedoquery.jpa.internal.TorpedoMagic;
 import org.torpedoquery.jpa.internal.functions.MathOperationFunction;
 import org.torpedoquery.jpa.internal.selectors.SimpleMethodCallSelector;
 import org.torpedoquery.jpa.internal.utils.TorpedoMethodHandler;
+
 public class MathOperationHandler<T> implements QueryHandler<OnGoingMathOperation<T>>, OnGoingMathOperation<T> {
 
-	private Selector<T> leftSelector;
-	private TorpedoProxy proxy;
+    private Selector<T> leftSelector;
 
-	/**
-	 * <p>Constructor for MathOperationHandler.</p>
-	 *
-	 * @param left a {@link org.torpedoquery.jpa.Function} object.
-	 */
-	public MathOperationHandler(Function<T> left) {
-		leftSelector = left;
-		if (left != null) {
-			proxy = (TorpedoProxy) left.getProxy();
-		}
-	}
+    private TorpedoProxy proxy;
 
-	/** {@inheritDoc} */
-	@Override
-	public OnGoingMathOperation<T> handleCall(Map<Object, QueryBuilder<?>> proxyQueryBuilders, Deque<MethodCall> methods) {
+    /**
+     * <p>Constructor for MathOperationHandler.</p>
+     *
+     * @param left a {@link org.torpedoquery.jpa.Function} object.
+     */
+    public MathOperationHandler(Function<T> left) {
+        leftSelector = left;
+        if (left != null) {
+            proxy = (TorpedoProxy) left.getProxy();
+        }
+    }
 
-		if (leftSelector == null) {
-			MethodCall methodCall = methods.pollFirst();
-			proxy = methodCall.getProxy();
-			leftSelector = new SimpleMethodCallSelector(proxyQueryBuilders.get(methodCall.getProxy()), methodCall);
-		}
+    /**
+     * {@inheritDoc}
+     */
+    @Override
+    public OnGoingMathOperation<T> handleCall(Map<Object, QueryBuilder<?>> proxyQueryBuilders, Deque<MethodCall> methods) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-		return this;
-	}
+    /**
+     * {@inheritDoc}
+     */
+    @Override
+    public ComparableFunction<T> plus(T right) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	/** {@inheritDoc} */
-	@Override
-	public ComparableFunction<T> plus(T right) {
+    private static SimpleMethodCallSelector handleMethodCall() {
+        TorpedoMethodHandler torpedoMethodHandler = TorpedoMagic.getTorpedoMethodHandler();
+        MethodCall methodCall = torpedoMethodHandler.getMethods().pollFirst();
+        return new SimpleMethodCallSelector(torpedoMethodHandler.getQueryBuilder(methodCall.getProxy()), methodCall);
+    }
 
-		SimpleMethodCallSelector rightSelector = handleMethodCall();
-		return createFunction(rightSelector, "+");
-	}
+    /**
+     * {@inheritDoc}
+     */
+    @Override
+    public ComparableFunction<T> plus(Function<T> right) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	private static SimpleMethodCallSelector handleMethodCall() {
-		TorpedoMethodHandler torpedoMethodHandler = TorpedoMagic.getTorpedoMethodHandler();
-		MethodCall methodCall = torpedoMethodHandler.getMethods().pollFirst();
-		return new SimpleMethodCallSelector(torpedoMethodHandler.getQueryBuilder(methodCall.getProxy()), methodCall);
-	}
+    private MathOperationFunction<T> createFunction(Selector<T> right, String operator) {
+        return new MathOperationFunction<>(proxy, leftSelector, operator, right);
+    }
 
-	/** {@inheritDoc} */
-	@Override
-	public ComparableFunction<T> plus(Function<T> right) {
-		return createFunction(right,"+");
-	}
+    /**
+     * {@inheritDoc}
+     */
+    @Override
+    public ComparableFunction<T> subtract(T right) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	private MathOperationFunction<T> createFunction(Selector<T> right,String operator) {
-		return new MathOperationFunction<>(proxy, leftSelector, operator, right);
-	}
+    /**
+     * {@inheritDoc}
+     */
+    @Override
+    public ComparableFunction<T> subtract(Function<T> right) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	/** {@inheritDoc} */
-	@Override
-	public ComparableFunction<T> subtract(T right) {
-		SimpleMethodCallSelector rightSelector = handleMethodCall();
-		return createFunction(rightSelector, "-");
-	}
+    /**
+     * {@inheritDoc}
+     */
+    @Override
+    public ComparableFunction<T> multiply(T right) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	/** {@inheritDoc} */
-	@Override
-	public ComparableFunction<T> subtract(Function<T> right) {
-		return createFunction(right,"-");
-	}
+    /**
+     * {@inheritDoc}
+     */
+    @Override
+    public ComparableFunction<T> multiply(Function<T> right) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	/** {@inheritDoc} */
-	@Override
-	public ComparableFunction<T> multiply(T right) {
-		SimpleMethodCallSelector rightSelector = handleMethodCall();
-		return createFunction(rightSelector, "*");
-	}
+    /**
+     * {@inheritDoc}
+     */
+    @Override
+    public ComparableFunction<T> divide(T right) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	/** {@inheritDoc} */
-	@Override
-	public ComparableFunction<T> multiply(Function<T> right) {
-		return createFunction(right,"*");
-	}
-
-	/** {@inheritDoc} */
-	@Override
-	public ComparableFunction<T> divide(T right) {
-		SimpleMethodCallSelector rightSelector = handleMethodCall();
-		return createFunction(rightSelector, "/");
-	}
-
-	/** {@inheritDoc} */
-	@Override
-	public ComparableFunction<T> divide(Function<T> right) {
-		return createFunction(right,"/");
-	}
-
+    /**
+     * {@inheritDoc}
+     */
+    @Override
+    public ComparableFunction<T> divide(Function<T> right) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

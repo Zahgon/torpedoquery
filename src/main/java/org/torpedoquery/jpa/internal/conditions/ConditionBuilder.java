@@ -1,4 +1,3 @@
-
 /**
  * Copyright (C) 2011 Xavier Jodoin (xavier@jodoin.me)
  *
@@ -25,7 +24,6 @@ import java.util.Collection;
 import java.util.Collections;
 import java.util.List;
 import java.util.concurrent.atomic.AtomicInteger;
-
 import org.torpedoquery.core.QueryBuilder;
 import org.torpedoquery.jpa.ComparableFunction;
 import org.torpedoquery.jpa.Function;
@@ -41,343 +39,388 @@ import org.torpedoquery.jpa.internal.Selector;
 import org.torpedoquery.jpa.internal.conditions.LikeCondition.Type;
 import org.torpedoquery.jpa.internal.selectors.NotSelector;
 import org.torpedoquery.jpa.internal.selectors.SizeSelector;
-public class ConditionBuilder<T> implements OnGoingComparableCondition<T>, OnGoingStringCondition<T>,
-		OnGoingLikeCondition, OnGoingCollectionCondition<T>, Condition, Serializable {
-	private Selector selector;
-	private final LogicalCondition logicalCondition;
-	private Condition condition;
-	private boolean notLike;
 
-	/**
-	 * <p>
-	 * Constructor for ConditionBuilder.
-	 * </p>
-	 *
-	 * @param builder  a {@link org.torpedoquery.core.QueryBuilder} object.
-	 * @param selector a {@link org.torpedoquery.jpa.internal.Selector} object.
-	 */
-	public ConditionBuilder(QueryBuilder<T> builder, Selector<?> selector) {
-		this.logicalCondition = new LogicalCondition(builder, this);
-		this.selector = selector;
-	}
+public class ConditionBuilder<T> implements OnGoingComparableCondition<T>, OnGoingStringCondition<T>, OnGoingLikeCondition, OnGoingCollectionCondition<T>, Condition, Serializable {
 
-	/**
-	 * <p>
-	 * Constructor for ConditionBuilder.
-	 * </p>
-	 *
-	 * @param logicalCondition a
-	 *                         {@link org.torpedoquery.jpa.internal.conditions.LogicalCondition}
-	 *                         object.
-	 * @param selector         a {@link org.torpedoquery.jpa.internal.Selector}
-	 *                         object.
-	 */
-	public ConditionBuilder(LogicalCondition logicalCondition, Selector<?> selector) {
-		this.logicalCondition = logicalCondition;
-		this.selector = selector;
-	}
+    private Selector selector;
 
-	/**
-	 * <p>
-	 * Getter for the field <code>logicalCondition</code>.
-	 * </p>
-	 *
-	 * @return a {@link org.torpedoquery.jpa.internal.conditions.LogicalCondition}
-	 *         object.
-	 */
-	public LogicalCondition getLogicalCondition() {
-		return logicalCondition;
-	}
+    private final LogicalCondition logicalCondition;
 
-	/** {@inheritDoc} */
-	@Override
-	public OnGoingLogicalCondition eq(T value) {
-		Condition conditionLocal = new EqualCondition<T>(selector, selector.generateParameter(value));
-		return getOnGoingLogicalCondition(conditionLocal);
-	}
+    private Condition condition;
 
-	/** {@inheritDoc} */
-	@Override
-	public OnGoingLogicalCondition eq(Class<? extends T> value) {
-		Condition conditionLocal = new EqualPolymorphicCondition<T>(selector, value);
-		return getOnGoingLogicalCondition(conditionLocal);
-	}
+    private boolean notLike;
 
-	/** {@inheritDoc} */
-	@Override
-	public OnGoingLogicalCondition neq(T value) {
-		Condition conditionLocal = new NotEqualCondition<T>(selector, selector.generateParameter(value));
-		return getOnGoingLogicalCondition(conditionLocal);
-	}
+    /**
+     * <p>
+     * Constructor for ConditionBuilder.
+     * </p>
+     *
+     * @param builder  a {@link org.torpedoquery.core.QueryBuilder} object.
+     * @param selector a {@link org.torpedoquery.jpa.internal.Selector} object.
+     */
+    public ConditionBuilder(QueryBuilder<T> builder, Selector<?> selector) {
+        this.logicalCondition = new LogicalCondition(builder, this);
+        this.selector = selector;
+    }
 
-	/** {@inheritDoc} */
-	@Override
-	public OnGoingLogicalCondition neq(Class<? extends T> value) {
-		Condition conditionLocal = new NotEqualPolymorphicCondition<T>(selector, value);
-		return getOnGoingLogicalCondition(conditionLocal);
-	}
+    /**
+     * <p>
+     * Constructor for ConditionBuilder.
+     * </p>
+     *
+     * @param logicalCondition a
+     *                         {@link org.torpedoquery.jpa.internal.conditions.LogicalCondition}
+     *                         object.
+     * @param selector         a {@link org.torpedoquery.jpa.internal.Selector}
+     *                         object.
+     */
+    public ConditionBuilder(LogicalCondition logicalCondition, Selector<?> selector) {
+        this.logicalCondition = logicalCondition;
+        this.selector = selector;
+    }
 
-	/** {@inheritDoc} */
-	@Override
-	public OnGoingLogicalCondition lt(T value) {
-		Condition conditionLocal = new LtCondition<T>(selector, selector.generateParameter(value));
-		return getOnGoingLogicalCondition(conditionLocal);
-	}
+    /**
+     * <p>
+     * Getter for the field <code>logicalCondition</code>.
+     * </p>
+     *
+     * @return a {@link org.torpedoquery.jpa.internal.conditions.LogicalCondition}
+     *         object.
+     */
+    public LogicalCondition getLogicalCondition() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	/** {@inheritDoc} */
-	@Override
-	public OnGoingLogicalCondition lte(T value) {
-		Condition conditionLocal = new LteCondition<T>(selector, selector.generateParameter(value));
-		return getOnGoingLogicalCondition(conditionLocal);
-	}
+    /**
+     * {@inheritDoc}
+     */
+    @Override
+    public OnGoingLogicalCondition eq(T value) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	/** {@inheritDoc} */
-	@Override
-	public OnGoingLogicalCondition gt(T value) {
-		Condition conditionLocal = new GtCondition<T>(selector, selector.generateParameter(value));
-		return getOnGoingLogicalCondition(conditionLocal);
-	}
+    /**
+     * {@inheritDoc}
+     */
+    @Override
+    public OnGoingLogicalCondition eq(Class<? extends T> value) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	/** {@inheritDoc} */
-	@Override
-	public OnGoingLogicalCondition gte(T value) {
-		Condition conditionLocal = new GteCondition<T>(selector, selector.generateParameter(value));
-		return getOnGoingLogicalCondition(conditionLocal);
-	}
+    /**
+     * {@inheritDoc}
+     */
+    @Override
+    public OnGoingLogicalCondition neq(T value) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	/** {@inheritDoc} */
-	@Override
-	public OnGoingLogicalCondition isNull() {
-		Condition conditionLocal = new IsNullCondition(selector);
-		return getOnGoingLogicalCondition(conditionLocal);
-	}
+    /**
+     * {@inheritDoc}
+     */
+    @Override
+    public OnGoingLogicalCondition neq(Class<? extends T> value) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	/** {@inheritDoc} */
-	@Override
-	public OnGoingLogicalCondition isNotNull() {
-		Condition conditionLocal = new IsNotNullCondition(selector);
-		return getOnGoingLogicalCondition(conditionLocal);
-	}
+    /**
+     * {@inheritDoc}
+     */
+    @Override
+    public OnGoingLogicalCondition lt(T value) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	/** {@inheritDoc} */
-	@Override
-	public OnGoingLogicalCondition in(T... values) {
-		return in(Arrays.asList(values));
-	}
+    /**
+     * {@inheritDoc}
+     */
+    @Override
+    public OnGoingLogicalCondition lte(T value) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	/** {@inheritDoc} */
-	@Override
-	public OnGoingLogicalCondition in(Collection<T> values) {
-		Condition conditionLocal = new InCondition<T>(selector, selector.generateParameter(values));
-		return getOnGoingLogicalCondition(conditionLocal);
-	}
+    /**
+     * {@inheritDoc}
+     */
+    @Override
+    public OnGoingLogicalCondition gt(T value) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	/** {@inheritDoc} */
-	@Override
-	public OnGoingLogicalCondition in(Query<T> query) {
-		Condition conditionLocal = new InSubQueryCondition<T>(selector, query);
-		return getOnGoingLogicalCondition(conditionLocal);
-	}
+    /**
+     * {@inheritDoc}
+     */
+    @Override
+    public OnGoingLogicalCondition gte(T value) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	/** {@inheritDoc} */
-	@Override
-	public OnGoingLogicalCondition notIn(T... values) {
-		return notIn(Arrays.asList(values));
-	}
+    /**
+     * {@inheritDoc}
+     */
+    @Override
+    public OnGoingLogicalCondition isNull() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	/** {@inheritDoc} */
-	@Override
-	public OnGoingLogicalCondition notIn(Collection<T> values) {
-		return getOnGoingLogicalCondition(new NotInCondition<T>(selector, selector.generateParameter(values)));
-	}
+    /**
+     * {@inheritDoc}
+     */
+    @Override
+    public OnGoingLogicalCondition isNotNull() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	/** {@inheritDoc} */
-	@Override
-	public OnGoingLogicalCondition notIn(Query<T> subQuery) {
-		return getOnGoingLogicalCondition(new NotInSubQueryCondition<T>(selector, subQuery));
-	}
+    /**
+     * {@inheritDoc}
+     */
+    @Override
+    public OnGoingLogicalCondition in(T... values) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	/** {@inheritDoc} */
-	@Override
-	public String createQueryFragment(AtomicInteger incrementor) {
-		if (condition != null) {
-			return condition.createQueryFragment(incrementor);
-		} else {
-			return "";
-		}
+    /**
+     * {@inheritDoc}
+     */
+    @Override
+    public OnGoingLogicalCondition in(Collection<T> values) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	}
+    /**
+     * {@inheritDoc}
+     */
+    @Override
+    public OnGoingLogicalCondition in(Query<T> query) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	private OnGoingLogicalCondition getOnGoingLogicalCondition(Condition condition) {
-		this.condition = condition;
-		return logicalCondition;
-	}
+    /**
+     * {@inheritDoc}
+     */
+    @Override
+    public OnGoingLogicalCondition notIn(T... values) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	/** {@inheritDoc} */
-	@Override
-	public List<Parameter> getParameters() {
-		if (condition != null) {
-			return condition.getParameters();
-		} else {
-			return Collections.emptyList();
-		}
-	}
+    /**
+     * {@inheritDoc}
+     */
+    @Override
+    public OnGoingLogicalCondition notIn(Collection<T> values) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	/** {@inheritDoc} */
-	@Override
-	public OnGoingLikeCondition like() {
-		return this;
-	}
+    /**
+     * {@inheritDoc}
+     */
+    @Override
+    public OnGoingLogicalCondition notIn(Query<T> subQuery) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	/** {@inheritDoc} */
-	@Override
-	public OnGoingLogicalCondition like(String likeValue) {
-		return getOnGoingLogicalCondition(createLike(LikeCondition.Type.UNKNOW, likeValue));
-	}
+    /**
+     * {@inheritDoc}
+     */
+    @Override
+    public String createQueryFragment(AtomicInteger incrementor) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	/** {@inheritDoc} */
-	@Override
-	public OnGoingLikeCondition notLike() {
-		notLike = true;
-		return this;
-	}
+    private OnGoingLogicalCondition getOnGoingLogicalCondition(Condition condition) {
+        this.condition = condition;
+        return logicalCondition;
+    }
 
-	/** {@inheritDoc} */
-	@Override
-	public OnGoingLogicalCondition notLike(String notLikeValue) {
-		notLike = true;
-		return getOnGoingLogicalCondition(createLike(LikeCondition.Type.UNKNOW, notLikeValue));
-	}
+    /**
+     * {@inheritDoc}
+     */
+    @Override
+    public List<Parameter> getParameters() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	private LikeCondition createLike(Type type, String toMatch) {
-		if (notLike) {
-			return new NotLikeCondition(selector, selector.generateParameter(type.wrap(toMatch)));
-		} else {
-			return new LikeCondition(selector, selector.generateParameter(type.wrap(toMatch)));
-		}
-	}
+    /**
+     * {@inheritDoc}
+     */
+    @Override
+    public OnGoingLikeCondition like() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	/** {@inheritDoc} */
-	@Override
-	public OnGoingLogicalCondition any(String toMatch) {
-		return getOnGoingLogicalCondition(createLike(LikeCondition.Type.ANY, toMatch));
-	}
+    /**
+     * {@inheritDoc}
+     */
+    @Override
+    public OnGoingLogicalCondition like(String likeValue) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	/** {@inheritDoc} */
-	@Override
-	public OnGoingLogicalCondition startsWith(String toMatch) {
-		return getOnGoingLogicalCondition(createLike(LikeCondition.Type.STARTSWITH, toMatch));
-	}
+    /**
+     * {@inheritDoc}
+     */
+    @Override
+    public OnGoingLikeCondition notLike() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	/** {@inheritDoc} */
-	@Override
-	public OnGoingLogicalCondition endsWith(String toMatch) {
-		return getOnGoingLogicalCondition(createLike(LikeCondition.Type.ENDSWITH, toMatch));
-	}
+    /**
+     * {@inheritDoc}
+     */
+    @Override
+    public OnGoingLogicalCondition notLike(String notLikeValue) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	/** {@inheritDoc} */
-	@Override
-	public OnGoingLogicalCondition isEmpty() {
-		return getOnGoingLogicalCondition(new IsEmptyCondition(selector));
-	}
+    private LikeCondition createLike(Type type, String toMatch) {
+        if (notLike) {
+            return new NotLikeCondition(selector, selector.generateParameter(type.wrap(toMatch)));
+        } else {
+            return new LikeCondition(selector, selector.generateParameter(type.wrap(toMatch)));
+        }
+    }
 
-	/** {@inheritDoc} */
-	@Override
-	public OnGoingLogicalCondition isNotEmpty() {
-		return getOnGoingLogicalCondition(new IsNotEmptyCondition(selector));
-	}
+    /**
+     * {@inheritDoc}
+     */
+    @Override
+    public OnGoingLogicalCondition any(String toMatch) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	/** {@inheritDoc} */
-	@Override
-	public OnGoingLogicalCondition memberOf(T member) {
-		return getOnGoingLogicalCondition(new MemberOfCondition<>(selector, selector.generateParameter(member)));
-	}
+    /**
+     * {@inheritDoc}
+     */
+    @Override
+    public OnGoingLogicalCondition startsWith(String toMatch) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	/** {@inheritDoc} */
-	@Override
-	public OnGoingComparableCondition<Integer> size() {
-		selector = new SizeSelector(selector);
-		return (OnGoingComparableCondition<Integer>) this;
-	}
+    /**
+     * {@inheritDoc}
+     */
+    @Override
+    public OnGoingLogicalCondition endsWith(String toMatch) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	/** {@inheritDoc} */
-	@Override
-	public OnGoingLogicalCondition lt(ComparableFunction<T> value) {
-		Condition conditionLocal = new LtCondition<T>(selector, selector.generateParameter(value));
-		return getOnGoingLogicalCondition(conditionLocal);
-	}
+    /**
+     * {@inheritDoc}
+     */
+    @Override
+    public OnGoingLogicalCondition isEmpty() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	/** {@inheritDoc} */
-	@Override
-	public OnGoingLogicalCondition lte(ComparableFunction<T> value) {
-		Condition conditionLocal = new LteCondition<T>(selector, selector.generateParameter(value));
-		return getOnGoingLogicalCondition(conditionLocal);
-	}
+    /**
+     * {@inheritDoc}
+     */
+    @Override
+    public OnGoingLogicalCondition isNotEmpty() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	/** {@inheritDoc} */
-	@Override
-	public OnGoingLogicalCondition gt(ComparableFunction<T> value) {
-		Condition conditionLocal = new GtCondition<T>(selector, selector.generateParameter(value));
-		return getOnGoingLogicalCondition(conditionLocal);
-	}
+    /**
+     * {@inheritDoc}
+     */
+    @Override
+    public OnGoingLogicalCondition memberOf(T member) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	/** {@inheritDoc} */
-	@Override
-	public OnGoingLogicalCondition gte(ComparableFunction<T> value) {
-		Condition conditionLocal = new GteCondition<T>(selector, selector.generateParameter(value));
-		return getOnGoingLogicalCondition(conditionLocal);
-	}
+    /**
+     * {@inheritDoc}
+     */
+    @Override
+    public OnGoingComparableCondition<Integer> size() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	/** {@inheritDoc} */
-	@Override
-	public OnGoingLogicalCondition eq(Function<T> value) {
-		Condition conditionLocal = new EqualCondition<T>(selector, selector.generateParameter(value));
-		return getOnGoingLogicalCondition(conditionLocal);
-	}
+    /**
+     * {@inheritDoc}
+     */
+    @Override
+    public OnGoingLogicalCondition lt(ComparableFunction<T> value) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	/** {@inheritDoc} */
-	@Override
-	public OnGoingLogicalCondition neq(Function<T> value) {
-		Condition conditionLocal = new NotEqualCondition<T>(selector, selector.generateParameter(value));
-		return getOnGoingLogicalCondition(conditionLocal);
-	}
+    /**
+     * {@inheritDoc}
+     */
+    @Override
+    public OnGoingLogicalCondition lte(ComparableFunction<T> value) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	/** {@inheritDoc} */
-	@Override
-	public OnGoingLogicalCondition between(T from, T to) {
-		Condition conditionLocal = new BetweenCondition<T>(selector,
-				Arrays.asList(selector.generateParameter(from), selector.generateParameter(to)));
-		return getOnGoingLogicalCondition(conditionLocal);
-	}
+    /**
+     * {@inheritDoc}
+     */
+    @Override
+    public OnGoingLogicalCondition gt(ComparableFunction<T> value) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	/** {@inheritDoc} */
-	@Override
-	public OnGoingLogicalCondition notBetween(T from, T to) {
-		Condition conditionLocal = new BetweenCondition<T>(new NotSelector(selector),
-				Arrays.asList(selector.generateParameter(from), selector.generateParameter(to)));
-		return getOnGoingLogicalCondition(conditionLocal);
-	}
+    /**
+     * {@inheritDoc}
+     */
+    @Override
+    public OnGoingLogicalCondition gte(ComparableFunction<T> value) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	/** {@inheritDoc} */
-	@Override
-	public OnGoingLogicalCondition between(ComparableFunction<T> from, ComparableFunction<T> to) {
-		Condition conditionLocal = new BetweenCondition<T>(selector,
-				Arrays.asList(selector.generateParameter(from), selector.generateParameter(to)));
-		return getOnGoingLogicalCondition(conditionLocal);
-	}
+    /**
+     * {@inheritDoc}
+     */
+    @Override
+    public OnGoingLogicalCondition eq(Function<T> value) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	/** {@inheritDoc} */
-	@Override
-	public OnGoingLogicalCondition notBetween(ComparableFunction<T> from, ComparableFunction<T> to) {
-		Condition conditionLocal = new BetweenCondition<T>(new NotSelector(selector),
-				Arrays.asList(selector.generateParameter(from), selector.generateParameter(to)));
-		return getOnGoingLogicalCondition(conditionLocal);
-	}
+    /**
+     * {@inheritDoc}
+     */
+    @Override
+    public OnGoingLogicalCondition neq(Function<T> value) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	/** {@inheritDoc} */
-	@Override
-	public <T> QueryBuilder<T> getBuilder() {
-		return logicalCondition.getBuilder();
-	}
+    /**
+     * {@inheritDoc}
+     */
+    @Override
+    public OnGoingLogicalCondition between(T from, T to) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
+    /**
+     * {@inheritDoc}
+     */
+    @Override
+    public OnGoingLogicalCondition notBetween(T from, T to) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    /**
+     * {@inheritDoc}
+     */
+    @Override
+    public OnGoingLogicalCondition between(ComparableFunction<T> from, ComparableFunction<T> to) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    /**
+     * {@inheritDoc}
+     */
+    @Override
+    public OnGoingLogicalCondition notBetween(ComparableFunction<T> from, ComparableFunction<T> to) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    /**
+     * {@inheritDoc}
+     */
+    @Override
+    public <T> QueryBuilder<T> getBuilder() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

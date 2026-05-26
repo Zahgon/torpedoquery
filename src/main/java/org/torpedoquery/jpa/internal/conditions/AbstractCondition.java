@@ -1,4 +1,3 @@
-
 /**
  * Copyright (C) 2011 Xavier Jodoin (xavier@jodoin.me)
  *
@@ -20,38 +19,41 @@
 package org.torpedoquery.jpa.internal.conditions;
 
 import java.util.List;
-
 import org.torpedoquery.jpa.internal.Condition;
 import org.torpedoquery.jpa.internal.Parameter;
 import org.torpedoquery.jpa.internal.Selector;
+
 public abstract class AbstractCondition<T> implements Condition {
-	private final Selector selector;
-	private final List<Parameter> parameters;
 
-	/**
-	 * <p>Constructor for AbstractCondition.</p>
-	 *
-	 * @param selector a {@link org.torpedoquery.jpa.internal.Selector} object.
-	 * @param parameters a {@link java.util.List} object.
-	 */
-	public AbstractCondition(Selector selector, List<Parameter> parameters) {
-		this.selector = selector;
-		this.parameters = parameters;
-	}
+    private final Selector selector;
 
-	/**
-	 * <p>Getter for the field <code>selector</code>.</p>
-	 *
-	 * @return a {@link org.torpedoquery.jpa.internal.Selector} object.
-	 */
-	public Selector getSelector() {
-		return selector;
-	}
+    private final List<Parameter> parameters;
 
-	/** {@inheritDoc} */
-	@Override
-	public List<Parameter> getParameters() {
-		return parameters;
-	}
+    /**
+     * <p>Constructor for AbstractCondition.</p>
+     *
+     * @param selector a {@link org.torpedoquery.jpa.internal.Selector} object.
+     * @param parameters a {@link java.util.List} object.
+     */
+    public AbstractCondition(Selector selector, List<Parameter> parameters) {
+        this.selector = selector;
+        this.parameters = parameters;
+    }
 
+    /**
+     * <p>Getter for the field <code>selector</code>.</p>
+     *
+     * @return a {@link org.torpedoquery.jpa.internal.Selector} object.
+     */
+    public Selector getSelector() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    /**
+     * {@inheritDoc}
+     */
+    @Override
+    public List<Parameter> getParameters() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

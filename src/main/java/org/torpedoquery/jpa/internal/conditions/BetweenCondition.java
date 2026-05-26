@@ -1,4 +1,3 @@
-
 /**
  * Copyright (C) 2011 Xavier Jodoin (xavier@jodoin.me)
  *
@@ -21,26 +20,26 @@ package org.torpedoquery.jpa.internal.conditions;
 
 import java.util.List;
 import java.util.concurrent.atomic.AtomicInteger;
-
 import org.torpedoquery.jpa.internal.Parameter;
 import org.torpedoquery.jpa.internal.Selector;
+
 public class BetweenCondition<T> extends AbstractCondition<T> {
 
-	/**
-	 * <p>Constructor for BetweenCondition.</p>
-	 *
-	 * @param selector a {@link org.torpedoquery.jpa.internal.Selector} object.
-	 * @param parameters a {@link java.util.List} object.
-	 */
-	public BetweenCondition(Selector selector, List<Parameter> parameters) {
-		super(selector, parameters);
-	}
+    /**
+     * <p>Constructor for BetweenCondition.</p>
+     *
+     * @param selector a {@link org.torpedoquery.jpa.internal.Selector} object.
+     * @param parameters a {@link java.util.List} object.
+     */
+    public BetweenCondition(Selector selector, List<Parameter> parameters) {
+        super(selector, parameters);
+    }
 
-	/** {@inheritDoc} */
-	@Override
-	public String createQueryFragment(AtomicInteger incrementor) {
-		return getSelector().createQueryFragment(incrementor) + " between " + getParameters().get(0).generate(incrementor) + " and "
-				+ getParameters().get(1).generate(incrementor);
-	}
-
+    /**
+     * {@inheritDoc}
+     */
+    @Override
+    public String createQueryFragment(AtomicInteger incrementor) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

@@ -1,4 +1,3 @@
-
 /**
  * Copyright (C) 2011 Xavier Jodoin (xavier@jodoin.me)
  *
@@ -20,21 +19,23 @@
 package org.torpedoquery.jpa.internal.handlers;
 
 import org.torpedoquery.jpa.ComparableFunction;
+
 public class SumFunctionHandler<T> extends BaseFunctionHandler<T, ComparableFunction<T>> implements ComparableFunction<T> {
 
-	/**
-	 * <p>Constructor for SumFunctionHandler.</p>
-	 *
-	 * @param value a {@link java.lang.Object} object.
-	 */
-	public SumFunctionHandler(Object value) {
-		super(value);
-	}
+    /**
+     * <p>Constructor for SumFunctionHandler.</p>
+     *
+     * @param value a {@link java.lang.Object} object.
+     */
+    public SumFunctionHandler(Object value) {
+        super(value);
+    }
 
-	/** {@inheritDoc} */
-	@Override
-	protected String getFunctionFormat() {
-		return "sum(%1$s)";
-	}
-
+    /**
+     * {@inheritDoc}
+     */
+    @Override
+    protected String getFunctionFormat() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

@@ -4,3 +4,8 @@ target
 .idea
 META-INF/MANIFEST.MF
 .project
+
+.aider*
+logs/
+.commit0_scripts/
+.github/workflows/

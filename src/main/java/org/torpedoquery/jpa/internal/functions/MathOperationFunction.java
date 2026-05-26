@@ -1,4 +1,3 @@
-
 /**
  * Copyright (C) 2011 Xavier Jodoin (xavier@jodoin.me)
  *
@@ -20,51 +19,59 @@
 package org.torpedoquery.jpa.internal.functions;
 
 import java.util.concurrent.atomic.AtomicInteger;
-
 import org.torpedoquery.jpa.ComparableFunction;
 import org.torpedoquery.jpa.internal.Parameter;
 import org.torpedoquery.jpa.internal.TorpedoProxy;
 import org.torpedoquery.jpa.internal.Selector;
 import org.torpedoquery.jpa.internal.TorpedoMagic;
 import org.torpedoquery.jpa.internal.handlers.ParameterQueryHandler;
+
 public class MathOperationFunction<T> implements ComparableFunction<T> {
 
-	private final Selector<T> leftOperand;
-	private final String operator;
-	private final Selector<T> rightOperand;
-	private final TorpedoProxy proxy;
+    private final Selector<T> leftOperand;
 
-	/**
-	 * <p>Constructor for MathOperationFunction.</p>
-	 *
-	 * @param proxy a {@link org.torpedoquery.jpa.internal.TorpedoProxy} object.
-	 * @param leftOperand a {@link org.torpedoquery.jpa.internal.Selector} object.
-	 * @param operator a {@link java.lang.String} object.
-	 * @param rightOperand a {@link org.torpedoquery.jpa.internal.Selector} object.
-	 */
-	public MathOperationFunction(TorpedoProxy proxy, Selector<T> leftOperand, String operator, Selector<T> rightOperand) {
-		this.proxy = proxy;
-		this.leftOperand = leftOperand;
-		this.operator = operator;
-		this.rightOperand = rightOperand;
-	}
+    private final String operator;
 
-	/** {@inheritDoc} */
-	@Override
-	public String createQueryFragment(AtomicInteger incrementor) {
-		return leftOperand.createQueryFragment(incrementor) + " " + operator + " " + rightOperand.createQueryFragment(incrementor);
-	}
+    private final Selector<T> rightOperand;
 
-	/** {@inheritDoc} */
-	@Override
-	public Parameter<T> generateParameter(T value) {
-		return TorpedoMagic.getTorpedoMethodHandler().handle(new ParameterQueryHandler<T>("function",value));
-	}
+    private final TorpedoProxy proxy;
 
-	/** {@inheritDoc} */
-	@Override
-	public Object getProxy() {
-		return proxy;
-	}
+    /**
+     * <p>Constructor for MathOperationFunction.</p>
+     *
+     * @param proxy a {@link org.torpedoquery.jpa.internal.TorpedoProxy} object.
+     * @param leftOperand a {@link org.torpedoquery.jpa.internal.Selector} object.
+     * @param operator a {@link java.lang.String} object.
+     * @param rightOperand a {@link org.torpedoquery.jpa.internal.Selector} object.
+     */
+    public MathOperationFunction(TorpedoProxy proxy, Selector<T> leftOperand, String operator, Selector<T> rightOperand) {
+        this.proxy = proxy;
+        this.leftOperand = leftOperand;
+        this.operator = operator;
+        this.rightOperand = rightOperand;
+    }
 
+    /**
+     * {@inheritDoc}
+     */
+    @Override
+    public String createQueryFragment(AtomicInteger incrementor) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    /**
+     * {@inheritDoc}
+     */
+    @Override
+    public Parameter<T> generateParameter(T value) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    /**
+     * {@inheritDoc}
+     */
+    @Override
+    public Object getProxy() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

@@ -1,4 +1,3 @@
-
 /**
  * Copyright (C) 2011 Xavier Jodoin (xavier@jodoin.me)
  *
@@ -26,50 +25,44 @@ import org.torpedoquery.jpa.internal.TorpedoMagic;
 import org.torpedoquery.jpa.internal.handlers.WhereClauseHandler;
 import org.torpedoquery.jpa.internal.utils.DoNothingQueryConfigurator;
 import org.torpedoquery.jpa.internal.utils.TorpedoMethodHandler;
+
 public final class ConditionHelper {
 
-	private ConditionHelper() {
-	}
+    private ConditionHelper() {
+    }
 
-	/**
-	 * <p>createCondition.</p>
-	 *
-	 * @param condition a {@link org.torpedoquery.jpa.internal.conditions.LogicalCondition} object.
-	 * @param <T> a T object.
-	 * @return a E object.
-	 * @param <E> a E object.
-	 */
-	public static <T, E extends OnGoingCondition<T>> E createCondition(LogicalCondition condition) {
-		return ConditionHelper.<T, E> createCondition(null, condition);
-	}
+    /**
+     * <p>createCondition.</p>
+     *
+     * @param condition a {@link org.torpedoquery.jpa.internal.conditions.LogicalCondition} object.
+     * @param <T> a T object.
+     * @return a E object.
+     * @param <E> a E object.
+     */
+    public static <T, E extends OnGoingCondition<T>> E createCondition(LogicalCondition condition) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	/**
-	 * <p>createCondition.</p>
-	 *
-	 * @param function a {@link org.torpedoquery.jpa.Function} object.
-	 * @param condition a {@link org.torpedoquery.jpa.internal.conditions.LogicalCondition} object.
-	 * @param <T> a T object.
-	 * @return a E object.
-	 * @param <E> a E object.
-	 */
-	public static <T, E extends OnGoingCondition<T>> E createCondition(Function<T> function, LogicalCondition condition) {
-		TorpedoMethodHandler fjpaMethodHandler = TorpedoMagic.getTorpedoMethodHandler();
-		WhereClauseHandler<T, E> whereClauseHandler = new WhereClauseHandler<>(function, condition, new DoNothingQueryConfigurator<>());
-		return fjpaMethodHandler.handle(whereClauseHandler);
-	}
-	
-	
-	/**
-	 * <p>getConditionClause.</p>
-	 *
-	 * @param conditionBuilder a {@link org.torpedoquery.jpa.internal.conditions.ConditionBuilder} object.
-	 * @return a {@link org.torpedoquery.jpa.internal.Condition} object.
-	 */
-	public static Condition getConditionClause(ConditionBuilder<?> conditionBuilder) {
-		if (conditionBuilder != null) {
-			return conditionBuilder.getLogicalCondition() != null ? conditionBuilder.getLogicalCondition() : conditionBuilder;
-		}
-		return null;
-	}
+    /**
+     * <p>createCondition.</p>
+     *
+     * @param function a {@link org.torpedoquery.jpa.Function} object.
+     * @param condition a {@link org.torpedoquery.jpa.internal.conditions.LogicalCondition} object.
+     * @param <T> a T object.
+     * @return a E object.
+     * @param <E> a E object.
+     */
+    public static <T, E extends OnGoingCondition<T>> E createCondition(Function<T> function, LogicalCondition condition) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
+    /**
+     * <p>getConditionClause.</p>
+     *
+     * @param conditionBuilder a {@link org.torpedoquery.jpa.internal.conditions.ConditionBuilder} object.
+     * @return a {@link org.torpedoquery.jpa.internal.Condition} object.
+     */
+    public static Condition getConditionClause(ConditionBuilder<?> conditionBuilder) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

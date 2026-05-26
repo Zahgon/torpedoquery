@@ -1,4 +1,3 @@
-
 /**
  * Copyright (C) 2011 Xavier Jodoin (xavier@jodoin.me)
  *
@@ -23,40 +22,44 @@ import org.torpedoquery.core.QueryBuilder;
 import org.torpedoquery.jpa.internal.Join;
 import org.torpedoquery.jpa.internal.joins.InnerJoin;
 import org.torpedoquery.jpa.internal.utils.TorpedoMethodHandler;
+
 public class InnerJoinHandler<T> extends JoinHandler<T> {
-	/**
-	 * <p>
-	 * Constructor for InnerJoinHandler.
-	 * </p>
-	 *
-	 * @param methodHandler
-	 *            a
-	 *            {@link org.torpedoquery.jpa.internal.utils.TorpedoMethodHandler}
-	 *            object.
-	 */
-	public InnerJoinHandler(TorpedoMethodHandler methodHandler) {
-		super(methodHandler);
-	}
 
-	/**
-	 * <p>
-	 * Constructor for InnerJoinHandler.
-	 * </p>
-	 *
-	 * @param fjpaMethodHandler
-	 *            a
-	 *            {@link org.torpedoquery.jpa.internal.utils.TorpedoMethodHandler}
-	 *            object.
-	 * @param realType
-	 *            a {@link java.lang.Class} object.
-	 */
-	public InnerJoinHandler(TorpedoMethodHandler fjpaMethodHandler, Class<T> realType) {
-		super(fjpaMethodHandler, realType);
-	}
+    /**
+     * <p>
+     * Constructor for InnerJoinHandler.
+     * </p>
+     *
+     * @param methodHandler
+     *            a
+     *            {@link org.torpedoquery.jpa.internal.utils.TorpedoMethodHandler}
+     *            object.
+     */
+    public InnerJoinHandler(TorpedoMethodHandler methodHandler) {
+        super(methodHandler);
+    }
 
-	/** {@inheritDoc} */
-	@Override
-	protected Join createJoin(QueryBuilder queryBuilder, String fieldName) {
-		return new InnerJoin(queryBuilder, fieldName);
-	}
+    /**
+     * <p>
+     * Constructor for InnerJoinHandler.
+     * </p>
+     *
+     * @param fjpaMethodHandler
+     *            a
+     *            {@link org.torpedoquery.jpa.internal.utils.TorpedoMethodHandler}
+     *            object.
+     * @param realType
+     *            a {@link java.lang.Class} object.
+     */
+    public InnerJoinHandler(TorpedoMethodHandler fjpaMethodHandler, Class<T> realType) {
+        super(fjpaMethodHandler, realType);
+    }
+
+    /**
+     * {@inheritDoc}
+     */
+    @Override
+    protected Join createJoin(QueryBuilder queryBuilder, String fieldName) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

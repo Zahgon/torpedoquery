@@ -1,4 +1,3 @@
-
 /**
  * Copyright (C) 2011 Xavier Jodoin (xavier@jodoin.me)
  *
@@ -21,25 +20,29 @@ package org.torpedoquery.jpa.internal.conditions;
 
 import org.torpedoquery.jpa.internal.Parameter;
 import org.torpedoquery.jpa.internal.Selector;
+
 public class NotEqualCondition<T> extends SingleParameterCondition<T> {
 
-	/** Constant <code>NOT_EQUAL="&lt;&gt;"</code> */
-	public static final String NOT_EQUAL = "<>";
+    /**
+     * Constant <code>NOT_EQUAL="&lt;&gt;"</code>
+     */
+    public static final String NOT_EQUAL = "<>";
 
-	/**
-	 * <p>Constructor for NotEqualCondition.</p>
-	 *
-	 * @param selector a {@link org.torpedoquery.jpa.internal.Selector} object.
-	 * @param parameter a {@link org.torpedoquery.jpa.internal.Parameter} object.
-	 */
-	public NotEqualCondition(Selector selector, Parameter<T> parameter) {
-		super(selector, parameter);
-	}
+    /**
+     * <p>Constructor for NotEqualCondition.</p>
+     *
+     * @param selector a {@link org.torpedoquery.jpa.internal.Selector} object.
+     * @param parameter a {@link org.torpedoquery.jpa.internal.Parameter} object.
+     */
+    public NotEqualCondition(Selector selector, Parameter<T> parameter) {
+        super(selector, parameter);
+    }
 
-	/** {@inheritDoc} */
-	@Override
-	protected String getComparator() {
-		return NOT_EQUAL;
-	}
-
+    /**
+     * {@inheritDoc}
+     */
+    @Override
+    protected String getComparator() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

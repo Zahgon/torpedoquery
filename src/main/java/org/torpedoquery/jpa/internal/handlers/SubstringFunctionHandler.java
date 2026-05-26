@@ -1,4 +1,3 @@
-
 /**
  * Copyright (C) 2011 Xavier Jodoin (xavier@jodoin.me)
  *
@@ -20,29 +19,31 @@
 package org.torpedoquery.jpa.internal.handlers;
 
 import org.torpedoquery.jpa.Function;
-public class SubstringFunctionHandler extends
-		BaseFunctionHandler<String, Function<String>> {
 
-	private final int beginIndex;
-	private final int endIndex;
+public class SubstringFunctionHandler extends BaseFunctionHandler<String, Function<String>> {
 
-	/**
-	 * <p>Constructor for SubstringFunctionHandler.</p>
-	 *
-	 * @param param a {@link java.lang.Object} object.
-	 * @param beginIndex a int.
-	 * @param endIndex a int.
-	 */
-	public SubstringFunctionHandler(Object param, int beginIndex, int endIndex) {
-		super(param);
-		this.beginIndex = beginIndex;
-		this.endIndex = endIndex;
-	}
+    private final int beginIndex;
 
-	/** {@inheritDoc} */
-	@Override
-	protected String getFunctionFormat() {
-		return "substring(%1$s," + beginIndex + "," + endIndex + ")";
-	}
+    private final int endIndex;
 
+    /**
+     * <p>Constructor for SubstringFunctionHandler.</p>
+     *
+     * @param param a {@link java.lang.Object} object.
+     * @param beginIndex a int.
+     * @param endIndex a int.
+     */
+    public SubstringFunctionHandler(Object param, int beginIndex, int endIndex) {
+        super(param);
+        this.beginIndex = beginIndex;
+        this.endIndex = endIndex;
+    }
+
+    /**
+     * {@inheritDoc}
+     */
+    @Override
+    protected String getFunctionFormat() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

@@ -1,4 +1,3 @@
-
 /**
  * Copyright (C) 2011 Xavier Jodoin (xavier@jodoin.me)
  *
@@ -28,176 +27,160 @@ import java.util.IdentityHashMap;
 import java.util.LinkedList;
 import java.util.List;
 import java.util.Map;
-
 import org.torpedoquery.core.QueryBuilder;
 import org.torpedoquery.jpa.internal.MethodCall;
 import org.torpedoquery.jpa.internal.TorpedoMagic;
 import org.torpedoquery.jpa.internal.TorpedoProxy;
 import org.torpedoquery.jpa.internal.handlers.QueryHandler;
-
 import javassist.util.proxy.MethodHandler;
+
 public class TorpedoMethodHandler implements MethodHandler, TorpedoProxy {
-	private final Map<Object, QueryBuilder<?>> proxyQueryBuilders = new IdentityHashMap<>();
-	private final Deque<MethodCall> methods = new LinkedList<>();
-	private final QueryBuilder<?> root;
-	private final List<Object> params = new ArrayList<>();
 
-	/**
-	 * <p>
-	 * Constructor for TorpedoMethodHandler.
-	 * </p>
-	 *
-	 * @param root
-	 *            a {@link org.torpedoquery.core.QueryBuilder} object.
-	 */
-	public TorpedoMethodHandler(QueryBuilder<?> root) {
-		this.root = root;
-	}
+    private final Map<Object, QueryBuilder<?>> proxyQueryBuilders = new IdentityHashMap<>();
 
-	/**
-	 * <p>
-	 * addQueryBuilder.
-	 * </p>
-	 *
-	 * @param proxy
-	 *            a {@link java.lang.Object} object.
-	 * @param queryBuilder
-	 *            a {@link org.torpedoquery.core.QueryBuilder} object.
-	 * @return a {@link org.torpedoquery.core.QueryBuilder} object.
-	 */
-	public QueryBuilder<?> addQueryBuilder(Object proxy, QueryBuilder<?> queryBuilder) {
-		proxyQueryBuilders.put(proxy, queryBuilder);
-		return queryBuilder;
-	}
+    private final Deque<MethodCall> methods = new LinkedList<>();
 
-	/** {@inheritDoc} */
-	@Override
-	public Object invoke(Object self, Method thisMethod, Method proceed, Object[] args) throws Throwable {
-		if (thisMethod.getDeclaringClass().equals(TorpedoProxy.class)) {
-			try {
-				return thisMethod.invoke(this, args);
-			} catch (InvocationTargetException e) {
-				throw e.getTargetException();
-			}
-		}
+    private final QueryBuilder<?> root;
 
-		methods.addFirst(new SimpleMethodCall((TorpedoProxy) self, thisMethod));
-		TorpedoMagic.setQuery((TorpedoProxy) self);
+    private final List<Object> params = new ArrayList<>();
 
-		return createReturnValue(thisMethod.getReturnType());
-	}
+    /**
+     * <p>
+     * Constructor for TorpedoMethodHandler.
+     * </p>
+     *
+     * @param root
+     *            a {@link org.torpedoquery.core.QueryBuilder} object.
+     */
+    public TorpedoMethodHandler(QueryBuilder<?> root) {
+        this.root = root;
+    }
 
-	private <T> T createReturnValue(final Class<T> returnType)
-			throws NoSuchMethodException, InstantiationException, IllegalAccessException, InvocationTargetException {
-		if (returnType.isPrimitive()) {
-			return Defaults.defaultValue(returnType);
-		} else if (!Modifier.isFinal(returnType.getModifiers())
-				&& !returnType.getPackage().getName().startsWith("java")) {
-			return createLinkedProxy(returnType);
-		} else {
-			return null;
-		}
-	}
+    /**
+     * <p>
+     * addQueryBuilder.
+     * </p>
+     *
+     * @param proxy
+     *            a {@link java.lang.Object} object.
+     * @param queryBuilder
+     *            a {@link org.torpedoquery.core.QueryBuilder} object.
+     * @return a {@link org.torpedoquery.core.QueryBuilder} object.
+     */
+    public QueryBuilder<?> addQueryBuilder(Object proxy, QueryBuilder<?> queryBuilder) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	private <T> T createLinkedProxy(final Class<T> returnType)
-			throws NoSuchMethodException, InstantiationException, IllegalAccessException, InvocationTargetException {
-		MethodHandler mh = new SerializableMethodHandler() {
+    /**
+     * {@inheritDoc}
+     */
+    @Override
+    public Object invoke(Object self, Method thisMethod, Method proceed, Object[] args) throws Throwable {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-			@Override
-			public Object invoke(Object self, Method thisMethod, Method proceed, Object[] args) throws Throwable {
-				MethodCall pollFirst = methods.pollFirst();
-				LinkedMethodCall linkedMethodCall = new LinkedMethodCall(pollFirst,
-						new SimpleMethodCall(pollFirst.getProxy(), thisMethod));
-				methods.addFirst(linkedMethodCall);
-				return createReturnValue(thisMethod.getReturnType());
-			}
-		};
+    private <T> T createReturnValue(final Class<T> returnType) throws NoSuchMethodException, InstantiationException, IllegalAccessException, InvocationTargetException {
+        if (returnType.isPrimitive()) {
+            return Defaults.defaultValue(returnType);
+        } else if (!Modifier.isFinal(returnType.getModifiers()) && !returnType.getPackage().getName().startsWith("java")) {
+            return createLinkedProxy(returnType);
+        } else {
+            return null;
+        }
+    }
 
-		return TorpedoMagic.getProxyfactoryfactory().createProxy(mh, returnType);
-	}
+    private <T> T createLinkedProxy(final Class<T> returnType) throws NoSuchMethodException, InstantiationException, IllegalAccessException, InvocationTargetException {
+        MethodHandler mh = new SerializableMethodHandler() {
 
-	/**
-	 * <p>
-	 * handle.
-	 * </p>
-	 *
-	 * @param handler
-	 *            a {@link org.torpedoquery.jpa.internal.handlers.QueryHandler}
-	 *            object.
-	 * @param <T>
-	 *            a T object.
-	 * @return a T object.
-	 */
-	public <T> T handle(QueryHandler<T> handler) {
-		return handler.handleCall(proxyQueryBuilders, methods);
-	}
+            @Override
+            public Object invoke(Object self, Method thisMethod, Method proceed, Object[] args) throws Throwable {
+                throw new UnsupportedOperationException("STUB: not implemented");
+            }
+        };
+        return TorpedoMagic.getProxyfactoryfactory().createProxy(mh, returnType);
+    }
 
-	/**
-	 * <p>
-	 * getQueryBuilder.
-	 * </p>
-	 *
-	 * @param proxy
-	 *            a {@link java.lang.Object} object.
-	 * @return a {@link org.torpedoquery.core.QueryBuilder} object.
-	 */
-	public QueryBuilder<?> getQueryBuilder(Object proxy) {
-		return proxyQueryBuilders.get(proxy);
-	}
+    /**
+     * <p>
+     * handle.
+     * </p>
+     *
+     * @param handler
+     *            a {@link org.torpedoquery.jpa.internal.handlers.QueryHandler}
+     *            object.
+     * @param <T>
+     *            a T object.
+     * @return a T object.
+     */
+    public <T> T handle(QueryHandler<T> handler) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	/**
-	 * <p>
-	 * Getter for the field <code>root</code>.
-	 * </p>
-	 *
-	 * @param <T>
-	 *            a T object.
-	 * @return a {@link org.torpedoquery.core.QueryBuilder} object.
-	 */
-	public <T> QueryBuilder<T> getRoot() {
-		return (QueryBuilder<T>) root;
-	}
+    /**
+     * <p>
+     * getQueryBuilder.
+     * </p>
+     *
+     * @param proxy
+     *            a {@link java.lang.Object} object.
+     * @return a {@link org.torpedoquery.core.QueryBuilder} object.
+     */
+    public QueryBuilder<?> getQueryBuilder(Object proxy) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	/** {@inheritDoc} */
-	@Override
-	public TorpedoMethodHandler getTorpedoMethodHandler() {
-		return this;
-	}
+    /**
+     * <p>
+     * Getter for the field <code>root</code>.
+     * </p>
+     *
+     * @param <T>
+     *            a T object.
+     * @return a {@link org.torpedoquery.core.QueryBuilder} object.
+     */
+    public <T> QueryBuilder<T> getRoot() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	/**
-	 * <p>
-	 * Getter for the field <code>methods</code>.
-	 * </p>
-	 *
-	 * @return a {@link java.util.Deque} object.
-	 */
-	public Deque<MethodCall> getMethods() {
-		return methods;
-	}
+    /**
+     * {@inheritDoc}
+     */
+    @Override
+    public TorpedoMethodHandler getTorpedoMethodHandler() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	/**
-	 * <p>
-	 * addParam.
-	 * </p>
-	 *
-	 * @param param
-	 *            a {@link java.lang.Object} object.
-	 */
-	public void addParam(Object param) {
-		params.add(param);
-	}
+    /**
+     * <p>
+     * Getter for the field <code>methods</code>.
+     * </p>
+     *
+     * @return a {@link java.util.Deque} object.
+     */
+    public Deque<MethodCall> getMethods() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	/**
-	 * <p>
-	 * params.
-	 * </p>
-	 *
-	 * @return an array of {@link java.lang.Object} objects.
-	 */
-	public Object[] params() {
-		Object[] array = params.toArray();
-		params.clear();
-		return array;
-	}
+    /**
+     * <p>
+     * addParam.
+     * </p>
+     *
+     * @param param
+     *            a {@link java.lang.Object} object.
+     */
+    public void addParam(Object param) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
+    /**
+     * <p>
+     * params.
+     * </p>
+     *
+     * @return an array of {@link java.lang.Object} objects.
+     */
+    public Object[] params() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

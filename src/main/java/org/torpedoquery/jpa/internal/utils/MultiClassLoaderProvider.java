@@ -1,4 +1,3 @@
-
 /**
  * Copyright (C) 2011 Xavier Jodoin (xavier@jodoin.me)
  *
@@ -24,71 +23,32 @@ import java.util.HashSet;
 import java.util.Map;
 import java.util.Set;
 import java.util.concurrent.ConcurrentHashMap;
-
 import javassist.util.proxy.ProxyFactory;
 import javassist.util.proxy.ProxyFactory.ClassLoaderProvider;
+
 public class MultiClassLoaderProvider implements ClassLoaderProvider {
 
-	private static final Map<Set<ClassLoader>, ClassLoader> classLoaderCache = new ConcurrentHashMap<>();
-	
-	private class MultiClassLoader extends ClassLoader {
-		private final Collection<ClassLoader> classLoaders;
+    private static final Map<Set<ClassLoader>, ClassLoader> classLoaderCache = new ConcurrentHashMap<>();
 
-		public MultiClassLoader(Collection<ClassLoader> classLoaders) {
-			this.classLoaders = classLoaders;
-		}
+    private class MultiClassLoader extends ClassLoader {
 
-		@Override
-		public Class<?> loadClass(String name) throws ClassNotFoundException {
+        private final Collection<ClassLoader> classLoaders;
 
-			try {
-				return Thread.currentThread().getContextClassLoader().loadClass(name);
-			} catch (ClassNotFoundException e1) {
-			}
+        public MultiClassLoader(Collection<ClassLoader> classLoaders) {
+            this.classLoaders = classLoaders;
+        }
 
-			for (ClassLoader classLoader : classLoaders) {
-				try {
-					Class<?> loadClass = classLoader.loadClass(name);
-					if (loadClass != null) {
-						return loadClass;
-					}
-				} catch (ClassNotFoundException e) {
-				}
-			}
-			throw new ClassNotFoundException(name);
-		}
-	}
+        @Override
+        public Class<?> loadClass(String name) throws ClassNotFoundException {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
+    }
 
-	/** {@inheritDoc} */
-	@Override
-	public ClassLoader get(ProxyFactory factory) {
-		Class[] interfaces = factory.getInterfaces();
-		Set<ClassLoader> classLoaders = new HashSet<>();
-
-		Class superclass = factory.getSuperclass();
-		if (superclass != null && superclass.getClassLoader() != null) {
-			classLoaders.add(superclass.getClassLoader());
-		}
-
-		if (interfaces != null) {
-			for (Class clazz : interfaces) {
-				classLoaders.add(clazz.getClassLoader());
-			}
-		}
-		
-		ClassLoader multiClassLoader;
-		
-		if(classLoaderCache.containsKey(classLoaders))
-		{
-			multiClassLoader = classLoaderCache.get(classLoaders);
-		}
-		else
-		{
-			multiClassLoader = new MultiClassLoader(classLoaders);
-			classLoaderCache.put(classLoaders, multiClassLoader);
-		}
-
-		return multiClassLoader;
-	}
-
+    /**
+     * {@inheritDoc}
+     */
+    @Override
+    public ClassLoader get(ProxyFactory factory) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

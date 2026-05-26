@@ -1,4 +1,3 @@
-
 /**
  * Copyright (C) 2011 Xavier Jodoin (xavier@jodoin.me)
  *
@@ -21,49 +20,50 @@ package org.torpedoquery.jpa.internal.conditions;
 
 import java.util.List;
 import java.util.concurrent.atomic.AtomicInteger;
-
 import org.torpedoquery.jpa.Query;
 import org.torpedoquery.jpa.internal.Condition;
 import org.torpedoquery.jpa.internal.Parameter;
 import org.torpedoquery.jpa.internal.Selector;
+
 public class InSubQueryCondition<T> implements Condition {
 
-	private final Selector selector;
-	private final Query subQuery;
+    private final Selector selector;
 
-	/**
-	 * <p>Constructor for InSubQueryCondition.</p>
-	 *
-	 * @param selector a {@link org.torpedoquery.jpa.internal.Selector} object.
-	 * @param query a {@link org.torpedoquery.core.QueryBuilder} object.
-	 */
-	public InSubQueryCondition(Selector selector, Query query) {
-		this.selector = selector;
-		this.subQuery = query;
-	}
+    private final Query subQuery;
 
-	/** {@inheritDoc} */
-	@Override
-	public String createQueryFragment(AtomicInteger incrementor) {
-		String queryFragment = selector.createQueryFragment(incrementor);
+    /**
+     * <p>Constructor for InSubQueryCondition.</p>
+     *
+     * @param selector a {@link org.torpedoquery.jpa.internal.Selector} object.
+     * @param query a {@link org.torpedoquery.core.QueryBuilder} object.
+     */
+    public InSubQueryCondition(Selector selector, Query query) {
+        this.selector = selector;
+        this.subQuery = query;
+    }
 
-		String subQueryString = subQuery.getQuery(incrementor);
-		return queryFragment + " " + getFragment() + " ( " + subQueryString + " ) ";
-	}
+    /**
+     * {@inheritDoc}
+     */
+    @Override
+    public String createQueryFragment(AtomicInteger incrementor) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	/**
-	 * <p>getFragment.</p>
-	 *
-	 * @return a {@link java.lang.String} object.
-	 */
-	protected String getFragment() {
-		return "in";
-	}
+    /**
+     * <p>getFragment.</p>
+     *
+     * @return a {@link java.lang.String} object.
+     */
+    protected String getFragment() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	/** {@inheritDoc} */
-	@Override
-	public List<Parameter> getParameters() {
-		return subQuery.getValueParameters();
-	}
-
+    /**
+     * {@inheritDoc}
+     */
+    @Override
+    public List<Parameter> getParameters() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

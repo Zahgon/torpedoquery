@@ -1,4 +1,3 @@
-
 /**
  * Copyright (C) 2011 Xavier Jodoin (xavier@jodoin.me)
  *
@@ -21,10 +20,11 @@ package org.torpedoquery.jpa.internal.conditions;
 
 import java.util.Collections;
 import java.util.concurrent.atomic.AtomicInteger;
-
 import org.torpedoquery.jpa.internal.Parameter;
 import org.torpedoquery.jpa.internal.Selector;
+
 public class MemberOfCondition<T> extends AbstractCondition<T> {
+
     /**
      * <p>Constructor for MemberOfCondition.</p>
      *
@@ -35,9 +35,11 @@ public class MemberOfCondition<T> extends AbstractCondition<T> {
         super(selector, Collections.singletonList(parameter));
     }
 
-    /** {@inheritDoc} */
+    /**
+     * {@inheritDoc}
+     */
     @Override
     public String createQueryFragment(AtomicInteger increment) {
-        return getParameters().get(0).generate(increment) + " member of " + getSelector().createQueryFragment(increment);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

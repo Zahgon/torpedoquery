@@ -1,4 +1,3 @@
-
 /**
  * Copyright (C) 2011 Xavier Jodoin (xavier@jodoin.me)
  *
@@ -21,7 +20,6 @@ package org.torpedoquery.jpa.internal.handlers;
 
 import java.util.Deque;
 import java.util.Map;
-
 import org.torpedoquery.core.QueryBuilder;
 import org.torpedoquery.jpa.OnGoingLogicalCondition;
 import org.torpedoquery.jpa.internal.Condition;
@@ -30,41 +28,34 @@ import org.torpedoquery.jpa.internal.QueryConfigurator;
 import org.torpedoquery.jpa.internal.conditions.ConditionBuilder;
 import org.torpedoquery.jpa.internal.conditions.GroupingCondition;
 import org.torpedoquery.jpa.internal.conditions.LogicalCondition;
+
 public class GroupingConditionHandler<T> implements QueryHandler<OnGoingLogicalCondition> {
 
-	private final Condition condition;
-	private final QueryConfigurator<T> configurator;
+    private final Condition condition;
 
-	/**
-	 * <p>
-	 * Constructor for GroupingConditionHandler.
-	 * </p>
-	 *
-	 * @param configurator
-	 *            a {@link org.torpedoquery.jpa.internal.QueryConfigurator}
-	 *            object.
-	 * @param condition
-	 *            a {@link org.torpedoquery.jpa.OnGoingLogicalCondition} object.
-	 */
-	public GroupingConditionHandler(QueryConfigurator<T> configurator, Condition condition) {
-		this.configurator = configurator;
-		this.condition = condition;
-	}
+    private final QueryConfigurator<T> configurator;
 
-	/** {@inheritDoc} */
-	@Override
-	public OnGoingLogicalCondition handleCall(Map<Object, QueryBuilder<?>> proxyQueryBuilders,
-			Deque<MethodCall> methods) {
-		QueryBuilder<T> builder = condition.getBuilder();
-		if (builder != null) {
-			GroupingCondition groupingCondition = new GroupingCondition(condition);
-			LogicalCondition newLogicalCondition = new LogicalCondition(builder,groupingCondition);
-			configurator.configure(builder, new ConditionBuilder<T>(newLogicalCondition, null));
-			return newLogicalCondition;
-		}
-		else {
-			return (OnGoingLogicalCondition) condition;
-		}
+    /**
+     * <p>
+     * Constructor for GroupingConditionHandler.
+     * </p>
+     *
+     * @param configurator
+     *            a {@link org.torpedoquery.jpa.internal.QueryConfigurator}
+     *            object.
+     * @param condition
+     *            a {@link org.torpedoquery.jpa.OnGoingLogicalCondition} object.
+     */
+    public GroupingConditionHandler(QueryConfigurator<T> configurator, Condition condition) {
+        this.configurator = configurator;
+        this.condition = condition;
+    }
 
-	}
+    /**
+     * {@inheritDoc}
+     */
+    @Override
+    public OnGoingLogicalCondition handleCall(Map<Object, QueryBuilder<?>> proxyQueryBuilders, Deque<MethodCall> methods) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

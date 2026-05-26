@@ -1,4 +1,3 @@
-
 /**
  * Copyright (C) 2011 Xavier Jodoin (xavier@jodoin.me)
  *
@@ -22,32 +21,35 @@ package org.torpedoquery.jpa.internal.conditions;
 import java.util.Collections;
 import java.util.List;
 import java.util.concurrent.atomic.AtomicInteger;
-
 import org.torpedoquery.jpa.internal.Condition;
 import org.torpedoquery.jpa.internal.Selector;
+
 public class IsNotNullCondition implements Condition {
 
-	private final Selector selector;
+    private final Selector selector;
 
-	/**
-	 * <p>Constructor for IsNotNullCondition.</p>
-	 *
-	 * @param selector a {@link org.torpedoquery.jpa.internal.Selector} object.
-	 */
-	public IsNotNullCondition(Selector selector) {
-		this.selector = selector;
-	}
+    /**
+     * <p>Constructor for IsNotNullCondition.</p>
+     *
+     * @param selector a {@link org.torpedoquery.jpa.internal.Selector} object.
+     */
+    public IsNotNullCondition(Selector selector) {
+        this.selector = selector;
+    }
 
-	/** {@inheritDoc} */
-	@Override
-	public String createQueryFragment(AtomicInteger incrementor) {
-		return selector.createQueryFragment(incrementor) + " is not null";
-	}
+    /**
+     * {@inheritDoc}
+     */
+    @Override
+    public String createQueryFragment(AtomicInteger incrementor) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	/** {@inheritDoc} */
-	@Override
-	public List getParameters() {
-		return Collections.emptyList();
-	}
-
+    /**
+     * {@inheritDoc}
+     */
+    @Override
+    public List getParameters() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

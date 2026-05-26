@@ -1,4 +1,3 @@
-
 /**
  * Copyright (C) 2011 Xavier Jodoin (xavier@jodoin.me)
  *
@@ -21,44 +20,53 @@ package org.torpedoquery.jpa.internal.utils;
 
 import org.torpedoquery.jpa.internal.MethodCall;
 import org.torpedoquery.jpa.internal.TorpedoProxy;
+
 public class LinkedMethodCall implements MethodCall {
 
-	private final MethodCall previous;
-	private final MethodCall current;
+    private final MethodCall previous;
 
-	/**
-	 * <p>Constructor for LinkedMethodCall.</p>
-	 *
-	 * @param previous a {@link org.torpedoquery.jpa.internal.MethodCall} object.
-	 * @param current a {@link org.torpedoquery.jpa.internal.MethodCall} object.
-	 */
-	public LinkedMethodCall(MethodCall previous, MethodCall current) {
-		this.previous = previous;
-		this.current = current;
-	}
+    private final MethodCall current;
 
-	/** {@inheritDoc} */
-	@Override
-	public TorpedoProxy getProxy() {
-		return previous.getProxy();
-	}
+    /**
+     * <p>Constructor for LinkedMethodCall.</p>
+     *
+     * @param previous a {@link org.torpedoquery.jpa.internal.MethodCall} object.
+     * @param current a {@link org.torpedoquery.jpa.internal.MethodCall} object.
+     */
+    public LinkedMethodCall(MethodCall previous, MethodCall current) {
+        this.previous = previous;
+        this.current = current;
+    }
 
-	/** {@inheritDoc} */
-	@Override
-	public SerializableMethod getMethod() {
-		return current.getMethod();
-	}
+    /**
+     * {@inheritDoc}
+     */
+    @Override
+    public TorpedoProxy getProxy() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	/** {@inheritDoc} */
-	@Override
-	public String getFullPath() {
-		return previous.getFullPath() + "." + current.getFullPath();
-	}
+    /**
+     * {@inheritDoc}
+     */
+    @Override
+    public SerializableMethod getMethod() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	/** {@inheritDoc} */
-	@Override
-	public String getParamName() {
-		return current.getParamName();
-	}
+    /**
+     * {@inheritDoc}
+     */
+    @Override
+    public String getFullPath() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
+    /**
+     * {@inheritDoc}
+     */
+    @Override
+    public String getParamName() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

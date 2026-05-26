@@ -1,4 +1,3 @@
-
 /**
  * Copyright (C) 2011 Xavier Jodoin (xavier@jodoin.me)
  *
@@ -22,63 +21,52 @@ package org.torpedoquery.jpa.internal.conditions;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.concurrent.atomic.AtomicInteger;
-
 import org.torpedoquery.jpa.internal.Condition;
 import org.torpedoquery.jpa.internal.Parameter;
+
 public abstract class LogicalElement implements Condition {
 
-	private final Condition left;
-	private final Condition right;
+    private final Condition left;
 
-	/**
-	 * <p>
-	 * Constructor for LogicalElement.
-	 * </p>
-	 *
-	 * @param left
-	 *            a {@link org.torpedoquery.jpa.internal.Condition} object.
-	 * @param right
-	 *            a {@link org.torpedoquery.jpa.internal.Condition} object.
-	 */
-	public LogicalElement(Condition left, Condition right) {
-		this.left = left;
-		this.right = right;
-	}
+    private final Condition right;
 
-	/** {@inheritDoc} */
-	@Override
-	public List<Parameter> getParameters() {
-		List<Parameter> parameters = new ArrayList<>();
-		parameters.addAll(left.getParameters());
-		parameters.addAll(right.getParameters());
-		return parameters;
-	}
+    /**
+     * <p>
+     * Constructor for LogicalElement.
+     * </p>
+     *
+     * @param left
+     *            a {@link org.torpedoquery.jpa.internal.Condition} object.
+     * @param right
+     *            a {@link org.torpedoquery.jpa.internal.Condition} object.
+     */
+    public LogicalElement(Condition left, Condition right) {
+        this.left = left;
+        this.right = right;
+    }
 
-	/** {@inheritDoc} */
-	@Override
-	public String createQueryFragment(AtomicInteger incrementor) {
+    /**
+     * {@inheritDoc}
+     */
+    @Override
+    public List<Parameter> getParameters() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-		String leftFragment = left.createQueryFragment(incrementor);
-		String rightFragment = right.createQueryFragment(incrementor);
-		
-		if (!leftFragment.isEmpty() && !rightFragment.isEmpty()) {
-			return leftFragment + getCondition() + rightFragment;
-		} else if (!leftFragment.isEmpty()) {
-			return leftFragment;
-		} else if (!rightFragment.isEmpty()) {
-			return rightFragment;
-		} else {
-			return "";
-		}
-	}
+    /**
+     * {@inheritDoc}
+     */
+    @Override
+    public String createQueryFragment(AtomicInteger incrementor) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	/**
-	 * <p>
-	 * getCondition.
-	 * </p>
-	 *
-	 * @return a {@link java.lang.String} object.
-	 */
-	protected abstract String getCondition();
-
+    /**
+     * <p>
+     * getCondition.
+     * </p>
+     *
+     * @return a {@link java.lang.String} object.
+     */
+    protected abstract String getCondition();
 }

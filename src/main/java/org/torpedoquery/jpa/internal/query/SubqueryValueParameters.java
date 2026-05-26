@@ -1,4 +1,3 @@
-
 /**
  * Copyright (C) 2011 Xavier Jodoin (xavier@jodoin.me)
  *
@@ -20,8 +19,8 @@
 package org.torpedoquery.jpa.internal.query;
 
 import java.util.List;
-
 import org.torpedoquery.jpa.Query;
+
 public class SubqueryValueParameters<T> extends SelectorParameter<T> {
 
     private final Query<T> value;
@@ -42,7 +41,6 @@ public class SubqueryValueParameters<T> extends SelectorParameter<T> {
      * @return a {@link java.util.List} object.
      */
     public List<ValueParameter<?>> getParameters() {
-        return value.getValueParameters();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

@@ -1,4 +1,3 @@
-
 /**
  * Copyright (C) 2011 Xavier Jodoin (xavier@jodoin.me)
  *
@@ -23,65 +22,57 @@ import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.List;
 import java.util.concurrent.atomic.AtomicInteger;
-
 import org.torpedoquery.jpa.ComparableFunction;
 import org.torpedoquery.jpa.internal.Parameter;
 import org.torpedoquery.jpa.internal.TorpedoProxy;
 import org.torpedoquery.jpa.internal.Selector;
 import org.torpedoquery.jpa.internal.query.SelectorParameter;
+
 public class CoalesceFunction<T> implements ComparableFunction<T> {
 
-	private final List<Selector> selectors = new ArrayList<>();
-	private TorpedoProxy proxy;
+    private final List<Selector> selectors = new ArrayList<>();
 
-	/** {@inheritDoc} */
-	@Override
-	public String createQueryFragment(AtomicInteger incrementor) {
+    private TorpedoProxy proxy;
 
-		StringBuilder stringBuilder = new StringBuilder();
-		Iterator<Selector> iterator = selectors.iterator();
-		Selector first = iterator.next();
-		stringBuilder.append("coalesce(").append(first.createQueryFragment(incrementor));
+    /**
+     * {@inheritDoc}
+     */
+    @Override
+    public String createQueryFragment(AtomicInteger incrementor) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-		while (iterator.hasNext()) {
-			Selector selector = iterator.next();
-			stringBuilder.append(',').append(selector.createQueryFragment(incrementor));
-		}
+    /**
+     * {@inheritDoc}
+     */
+    @Override
+    public Object getProxy() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-		stringBuilder.append(')');
+    /**
+     * <p>addSelector.</p>
+     *
+     * @param selector a {@link org.torpedoquery.jpa.internal.Selector} object.
+     */
+    public void addSelector(Selector selector) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-		return stringBuilder.toString();
-	}
+    /**
+     * <p>setQuery.</p>
+     *
+     * @param proxy a {@link org.torpedoquery.jpa.internal.TorpedoProxy} object.
+     */
+    public void setQuery(TorpedoProxy proxy) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	/** {@inheritDoc} */
-	@Override
-	public Object getProxy() {
-		return proxy;
-	}
-
-	/**
-	 * <p>addSelector.</p>
-	 *
-	 * @param selector a {@link org.torpedoquery.jpa.internal.Selector} object.
-	 */
-	public void addSelector(Selector selector) {
-		selectors.add(selector);
-	}
-
-	/**
-	 * <p>setQuery.</p>
-	 *
-	 * @param proxy a {@link org.torpedoquery.jpa.internal.TorpedoProxy} object.
-	 */
-	public void setQuery(TorpedoProxy proxy) {
-		this.proxy = proxy;
-
-	}
-
-	/** {@inheritDoc} */
-	@Override
-	public Parameter<T> generateParameter(T value) {
-		return new SelectorParameter<>(this);
-	}
-
+    /**
+     * {@inheritDoc}
+     */
+    @Override
+    public Parameter<T> generateParameter(T value) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

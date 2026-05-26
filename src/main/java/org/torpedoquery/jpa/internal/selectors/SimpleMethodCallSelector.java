@@ -1,4 +1,3 @@
-
 /**
  * Copyright (C) 2011 Xavier Jodoin (xavier@jodoin.me)
  *
@@ -20,39 +19,43 @@
 package org.torpedoquery.jpa.internal.selectors;
 
 import java.util.concurrent.atomic.AtomicInteger;
-
 import org.torpedoquery.core.QueryBuilder;
 import org.torpedoquery.jpa.internal.MethodCall;
 import org.torpedoquery.jpa.internal.Parameter;
 import org.torpedoquery.jpa.internal.Selector;
 import org.torpedoquery.jpa.internal.TorpedoMagic;
 import org.torpedoquery.jpa.internal.handlers.ParameterQueryHandler;
+
 public class SimpleMethodCallSelector<T> implements Selector<T> {
 
-	private final MethodCall method;
-	private final QueryBuilder<?> queryBuilder;
+    private final MethodCall method;
 
-	/**
-	 * <p>Constructor for SimpleMethodCallSelector.</p>
-	 *
-	 * @param queryBuilder a {@link org.torpedoquery.core.QueryBuilder} object.
-	 * @param method a {@link org.torpedoquery.jpa.internal.MethodCall} object.
-	 */
-	public SimpleMethodCallSelector(QueryBuilder<?> queryBuilder, MethodCall method) {
-		this.queryBuilder = queryBuilder;
-		this.method = method;
-	}
+    private final QueryBuilder<?> queryBuilder;
 
-	/** {@inheritDoc} */
-	@Override
-	public String createQueryFragment(AtomicInteger incrementor) {
-		return queryBuilder.getAlias(incrementor) + "." + method.getFullPath();
-	}
+    /**
+     * <p>Constructor for SimpleMethodCallSelector.</p>
+     *
+     * @param queryBuilder a {@link org.torpedoquery.core.QueryBuilder} object.
+     * @param method a {@link org.torpedoquery.jpa.internal.MethodCall} object.
+     */
+    public SimpleMethodCallSelector(QueryBuilder<?> queryBuilder, MethodCall method) {
+        this.queryBuilder = queryBuilder;
+        this.method = method;
+    }
 
-	/** {@inheritDoc} */
-	@Override
-	public Parameter<T> generateParameter(T value) {
-		return TorpedoMagic.getTorpedoMethodHandler().handle(new ParameterQueryHandler<T>(method.getParamName(),value));
-	}
+    /**
+     * {@inheritDoc}
+     */
+    @Override
+    public String createQueryFragment(AtomicInteger incrementor) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
+    /**
+     * {@inheritDoc}
+     */
+    @Override
+    public Parameter<T> generateParameter(T value) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

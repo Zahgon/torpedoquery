@@ -1,4 +1,3 @@
-
 /**
  * Copyright (C) 2011 Xavier Jodoin (xavier@jodoin.me)
  *
@@ -21,35 +20,36 @@ package org.torpedoquery.jpa.internal.conditions;
 
 import java.util.Collections;
 import java.util.concurrent.atomic.AtomicInteger;
-
 import org.torpedoquery.jpa.internal.Parameter;
 import org.torpedoquery.jpa.internal.Selector;
+
 public abstract class PolymorphicCondition<T> extends AbstractCondition<T> {
 
-	private final Class<? extends T> condition;
-	
-	/**
-	 * <p>Constructor for PolymorphicCondition.</p>
-	 *
-	 * @param selector a {@link org.torpedoquery.jpa.internal.Selector} object.
-	 * @param condition a {@link java.lang.Class} object.
-	 */
-	public PolymorphicCondition(Selector selector,Class<? extends T> condition) {
-		super(selector, Collections.<Parameter>emptyList());
-		this.condition = condition;
-	}
+    private final Class<? extends T> condition;
 
-	/** {@inheritDoc} */
-	@Override
-	public String createQueryFragment(AtomicInteger incrementor) {
-		return getSelector().createQueryFragment(incrementor) + ".class "+getComparator()+" " + condition.getSimpleName();
-	}
-	
-	/**
-	 * <p>getComparator.</p>
-	 *
-	 * @return a {@link java.lang.String} object.
-	 */
-	protected abstract String getComparator();
+    /**
+     * <p>Constructor for PolymorphicCondition.</p>
+     *
+     * @param selector a {@link org.torpedoquery.jpa.internal.Selector} object.
+     * @param condition a {@link java.lang.Class} object.
+     */
+    public PolymorphicCondition(Selector selector, Class<? extends T> condition) {
+        super(selector, Collections.<Parameter>emptyList());
+        this.condition = condition;
+    }
 
+    /**
+     * {@inheritDoc}
+     */
+    @Override
+    public String createQueryFragment(AtomicInteger incrementor) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    /**
+     * <p>getComparator.</p>
+     *
+     * @return a {@link java.lang.String} object.
+     */
+    protected abstract String getComparator();
 }

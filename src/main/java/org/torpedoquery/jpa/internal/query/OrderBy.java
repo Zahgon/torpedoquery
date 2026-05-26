@@ -1,4 +1,3 @@
-
 /**
  * Copyright (C) 2011 Xavier Jodoin (xavier@jodoin.me)
  *
@@ -24,46 +23,31 @@ import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.List;
 import java.util.concurrent.atomic.AtomicInteger;
-
 import org.torpedoquery.core.QueryBuilder;
 import org.torpedoquery.jpa.internal.Selector;
+
 public class OrderBy implements Serializable {
 
-	private final List<Selector> orders = new ArrayList<>();
+    private final List<Selector> orders = new ArrayList<>();
 
-	/**
-	 * <p>addOrder.</p>
-	 *
-	 * @param selector a {@link org.torpedoquery.jpa.internal.Selector} object.
-	 */
-	public void addOrder(Selector selector) {
-		orders.add(selector);
-	}
+    /**
+     * <p>addOrder.</p>
+     *
+     * @param selector a {@link org.torpedoquery.jpa.internal.Selector} object.
+     */
+    public void addOrder(Selector selector) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	/**
-	 * <p>createQueryFragment.</p>
-	 *
-	 * @param builder a {@link java.lang.StringBuilder} object.
-	 * @param queryBuilder a {@link org.torpedoquery.core.QueryBuilder} object.
-	 * @param incrementor a {@link java.util.concurrent.atomic.AtomicInteger} object.
-	 * @return a {@link java.lang.String} object.
-	 */
-	public String createQueryFragment(StringBuilder builder, QueryBuilder queryBuilder, AtomicInteger incrementor) {
-
-		if (!orders.isEmpty()) {
-			Iterator<Selector> iterator = orders.iterator();
-
-			if (builder.length() == 0) {
-				builder.append(" order by ").append(iterator.next().createQueryFragment(incrementor));
-			}
-
-			while (iterator.hasNext()) {
-				Selector selector = iterator.next();
-				builder.append(',').append(selector.createQueryFragment(incrementor));
-			}
-
-			return builder.toString();
-		}
-		return "";
-	}
+    /**
+     * <p>createQueryFragment.</p>
+     *
+     * @param builder a {@link java.lang.StringBuilder} object.
+     * @param queryBuilder a {@link org.torpedoquery.core.QueryBuilder} object.
+     * @param incrementor a {@link java.util.concurrent.atomic.AtomicInteger} object.
+     * @return a {@link java.lang.String} object.
+     */
+    public String createQueryFragment(StringBuilder builder, QueryBuilder queryBuilder, AtomicInteger incrementor) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

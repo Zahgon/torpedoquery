@@ -1,4 +1,3 @@
-
 /**
  * Copyright (C) 2011 Xavier Jodoin (xavier@jodoin.me)
  *
@@ -21,7 +20,6 @@ package org.torpedoquery.jpa.internal.handlers;
 
 import java.util.Deque;
 import java.util.Map;
-
 import org.torpedoquery.core.QueryBuilder;
 import org.torpedoquery.jpa.Function;
 import org.torpedoquery.jpa.Query;
@@ -32,39 +30,29 @@ import org.torpedoquery.jpa.internal.query.SelectorParameter;
 import org.torpedoquery.jpa.internal.query.SubqueryValueParameters;
 import org.torpedoquery.jpa.internal.query.ValueParameter;
 import org.torpedoquery.jpa.internal.selectors.SimpleMethodCallSelector;
+
 public class ParameterQueryHandler<T> implements QueryHandler<Parameter<T>> {
 
-	private final T value;
-	private final String paramName;
+    private final T value;
 
-	/**
-	 * <p>Constructor for ParameterQueryHandler.</p>
-	 *
-	 * @param paramName a {@link java.lang.String} object.
-	 * @param value a T object.
-	 */
-	public ParameterQueryHandler(String paramName, T value) {
-		this.paramName = paramName;
-		this.value = value;
-	}
+    private final String paramName;
 
-	/** {@inheritDoc} */
-	@Override
-	public Parameter<T> handleCall(Map<Object, QueryBuilder<?>> proxyQueryBuilders, Deque<MethodCall> methods) {
+    /**
+     * <p>Constructor for ParameterQueryHandler.</p>
+     *
+     * @param paramName a {@link java.lang.String} object.
+     * @param value a T object.
+     */
+    public ParameterQueryHandler(String paramName, T value) {
+        this.paramName = paramName;
+        this.value = value;
+    }
 
-		if (!methods.isEmpty()) {
-			MethodCall pollFirst = methods.pollFirst();
-			return new SelectorParameter<>(new SimpleMethodCallSelector<T>(proxyQueryBuilders.get(pollFirst.getProxy()), pollFirst));
-		}
-        else if (value instanceof Query) {
-            return new SubqueryValueParameters<>((Query) value);
-        }
-		else if (value instanceof Function) {
-			return new SelectorParameter<>((Selector) value);
-		}
-		else {
-			return new ValueParameter<>(paramName, value);
-		}
-	}
-
+    /**
+     * {@inheritDoc}
+     */
+    @Override
+    public Parameter<T> handleCall(Map<Object, QueryBuilder<?>> proxyQueryBuilders, Deque<MethodCall> methods) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }
